@@ -175,7 +175,7 @@ export function ProductManagementPage() {
   };
 
   return (
-    <main className="flex-1 min-w-0 bg-surface animate-fade-in">
+    <main className="flex-1 min-w-0 bg-transparent animate-fade-in">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-8 py-8 space-y-6">
         {/* Header */}
         <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
@@ -190,7 +190,7 @@ export function ProductManagementPage() {
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center gap-2 bg-on-surface text-surface-container-lowest hover:bg-secondary transition-colors duration-200 px-5 py-3 rounded-lg text-[13px] font-medium shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-2 glass-btn-dark text-surface-container-lowest transition-colors duration-200 px-5 py-3 rounded-lg text-[13px] font-medium shrink-0 self-start sm:self-auto"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Jewelry</span>
@@ -199,7 +199,7 @@ export function ProductManagementPage() {
 
         {/* Summary KPI Strip */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+          <div className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between text-on-surface-variant mb-2">
               <span className="text-[11px] font-medium uppercase tracking-[0.06em]">
                 Total Vault Pieces
@@ -212,7 +212,7 @@ export function ProductManagementPage() {
             <p className="text-[13px] text-on-surface-variant mt-1">Across 5 collections</p>
           </div>
 
-          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+          <div className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between text-on-surface-variant mb-2">
               <span className="text-[11px] font-medium uppercase tracking-[0.06em]">In Stock</span>
               <CheckCircle2 className="w-4 h-4 text-secondary stroke-[1.6]" />
@@ -223,7 +223,7 @@ export function ProductManagementPage() {
             <p className="text-[13px] text-secondary mt-1">Ready for dispatch</p>
           </div>
 
-          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+          <div className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between text-on-surface-variant mb-2">
               <span className="text-[11px] font-medium uppercase tracking-[0.06em]">Low Stock</span>
               <AlertTriangle className="w-4 h-4 text-primary stroke-[1.6]" />
@@ -234,7 +234,7 @@ export function ProductManagementPage() {
             <p className="text-[13px] text-primary mt-1">Requires atelier restock</p>
           </div>
 
-          <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+          <div className="glass-card rounded-xl p-5">
             <div className="flex items-center justify-between text-on-surface-variant mb-2">
               <span className="text-[11px] font-medium uppercase tracking-[0.06em]">
                 Out of Stock
@@ -249,7 +249,7 @@ export function ProductManagementPage() {
         </section>
 
         {/* Filter & Search Bar */}
-        <section className="bg-surface-container-low border border-outline-variant/60 rounded-lg p-4">
+        <section className="glass-surface rounded-xl p-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-5">
               <label className="block text-[12px] font-medium text-on-surface-variant mb-1.5">
@@ -262,7 +262,7 @@ export function ProductManagementPage() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="e.g. BZR-NCK-014 or Zoya..."
-                  className="w-full pl-9 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary"
+                  className="w-full pl-9 pr-4 py-2 glass-input rounded-lg text-[14px] text-on-surface placeholder:text-outline focus:outline-none"
                 />
               </div>
             </div>
@@ -274,7 +274,7 @@ export function ProductManagementPage() {
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
               >
                 <option value="all">All Categories</option>
                 <option value="Necklaces">Necklaces</option>
@@ -292,7 +292,7 @@ export function ProductManagementPage() {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
               >
                 <option value="all">All Statuses</option>
                 <option value="In Stock">In Stock</option>
@@ -320,11 +320,11 @@ export function ProductManagementPage() {
         </section>
 
         {/* Data Table */}
-        <section className="bg-surface-container-lowest border border-outline-variant/70 rounded-lg overflow-hidden">
+        <section className="glass-surface rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-outline-variant bg-surface-container-low">
+                <tr className="border-b border-outline-variant/50 bg-white/40">
                   <th className="py-3.5 px-5 text-[11px] font-medium text-on-surface-variant uppercase tracking-[0.06em]">
                     Product
                   </th>
@@ -453,7 +453,7 @@ export function ProductManagementPage() {
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-4 border-t border-outline-variant bg-surface-container-low">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-4 border-t border-outline-variant/50 bg-white/35">
             <p className="text-[13px] text-on-surface-variant">
               Showing <span className="font-medium text-on-surface tabular-nums">{filtered.length}</span>{' '}
               of <span className="font-medium text-on-surface tabular-nums">{products.length}</span> vault pieces
@@ -465,13 +465,13 @@ export function ProductManagementPage() {
       {/* Add / Edit Jewelry Modal */}
       {modalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4 animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/30 backdrop-blur-md p-4 animate-fade-in"
           onClick={() => setModalOpen(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="bg-surface-container-lowest border border-outline-variant rounded-xl w-full max-w-lg p-6 shadow-xl"
+            className="glass-modal rounded-2xl w-full max-w-lg p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-4 border-b border-outline-variant">
@@ -499,7 +499,7 @@ export function ProductManagementPage() {
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Zarina Ruby Bangle"
-                  className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                  className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
                 />
               </div>
 
@@ -514,7 +514,7 @@ export function ProductManagementPage() {
                     value={form.sku}
                     onChange={(e) => setForm((f) => ({ ...f, sku: e.target.value }))}
                     placeholder="BZR-BRC-099"
-                    className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                    className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
                   />
                 </div>
                 <div>
@@ -526,7 +526,7 @@ export function ProductManagementPage() {
                     onChange={(e) =>
                       setForm((f) => ({ ...f, category: e.target.value as ProductCategory }))
                     }
-                    className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                    className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
                   >
                     <option value="Necklaces">Necklaces</option>
                     <option value="Rings">Rings</option>
@@ -545,7 +545,7 @@ export function ProductManagementPage() {
                   <select
                     value={form.metal}
                     onChange={(e) => setForm((f) => ({ ...f, metal: e.target.value }))}
-                    className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                    className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
                   >
                     <option value="22K Gold">22K Gold</option>
                     <option value="18K White Gold">18K White Gold</option>
@@ -560,7 +560,7 @@ export function ProductManagementPage() {
                   <select
                     value={form.gemstone}
                     onChange={(e) => setForm((f) => ({ ...f, gemstone: e.target.value }))}
-                    className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                    className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
                   >
                     <option value="Diamond">Diamond</option>
                     <option value="Emerald">Emerald</option>
@@ -582,7 +582,7 @@ export function ProductManagementPage() {
                     value={form.price}
                     onChange={(e) => setForm((f) => ({ ...f, price: e.target.value }))}
                     placeholder="550000"
-                    className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary tabular-nums"
+                    className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none tabular-nums"
                   />
                 </div>
                 <div>
@@ -596,7 +596,7 @@ export function ProductManagementPage() {
                     value={form.stock}
                     onChange={(e) => setForm((f) => ({ ...f, stock: e.target.value }))}
                     placeholder="5"
-                    className="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary tabular-nums"
+                    className="w-full px-3 py-2 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none tabular-nums"
                   />
                 </div>
               </div>

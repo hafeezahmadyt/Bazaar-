@@ -266,22 +266,24 @@ export function ShopPage() {
         <button
           type="button"
           onClick={() => setMobileFiltersOpen((v) => !v)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 border border-outline-variant rounded-lg text-[13px] font-medium text-on-surface bg-surface-container-lowest"
+          className="inline-flex items-center gap-2 px-4 py-2.5 glass-btn-light rounded-lg text-[13px] font-medium text-on-surface"
         >
           <SlidersHorizontal className="w-4 h-4" />
           <span>{mobileFiltersOpen ? 'Hide Filters' : 'Filter Pieces'}</span>
         </button>
         {mobileFiltersOpen && (
-          <div className="mt-4 p-5 bg-surface-container-low border border-outline-variant/60 rounded-lg animate-fade-in">
+          <div className="mt-4 p-5 glass-surface rounded-xl animate-fade-in">
             {filterSidebarContent}
           </div>
         )}
       </div>
 
       {/* 12-Column Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:block lg:col-span-3 pr-4">{filterSidebarContent}</aside>
+        <aside className="hidden lg:block lg:col-span-3 glass-surface rounded-xl p-6 lg:sticky lg:top-24">
+          {filterSidebarContent}
+        </aside>
 
         {/* Main Product Area */}
         <section className="lg:col-span-9 space-y-6">
@@ -296,7 +298,7 @@ export function ShopPage() {
                       key={chip.label}
                       type="button"
                       onClick={chip.onRemove}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-surface-container-low border border-outline-variant/60 text-[11px] font-medium text-on-surface hover:border-primary transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg glass-input text-[11px] font-medium text-on-surface hover:border-primary transition-colors"
                     >
                       <span>{chip.label}</span>
                       <X className="w-3 h-3 text-on-surface-variant" />
@@ -324,7 +326,7 @@ export function ShopPage() {
                       sortBy: e.target.value as 'featured' | 'price-asc' | 'price-desc',
                     }))
                   }
-                  className="appearance-none bg-surface border border-outline-variant rounded-lg pl-3 pr-8 py-1.5 text-[13px] font-medium text-on-surface focus:outline-none focus:border-primary"
+                  className="appearance-none glass-input rounded-lg pl-3 pr-8 py-1.5 text-[13px] font-medium text-on-surface focus:outline-none"
                 >
                   <option value="featured">Featured</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -337,7 +339,7 @@ export function ShopPage() {
 
           {/* Product Grid */}
           {paginatedProducts.length === 0 ? (
-            <div className="py-20 text-center bg-surface-container-low border border-outline-variant/50 rounded-lg px-6">
+            <div className="py-20 text-center glass-surface rounded-2xl px-6">
               <p className="font-editorial text-[24px] text-on-surface mb-2">
                 No pieces match your selection
               </p>
@@ -350,18 +352,18 @@ export function ShopPage() {
                   resetFilters();
                   setCurrentPage(1);
                 }}
-                className="px-6 py-2.5 bg-on-surface text-surface text-[13px] font-medium rounded-lg hover:bg-secondary transition-colors"
+                className="px-6 py-2.5 glass-btn-dark text-surface text-[13px] font-medium rounded-lg transition-colors"
               >
                 Reset All Filters
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {paginatedProducts.map((product) => {
                 const isWishlisted = wishlist.includes(product.id);
                 return (
-                  <article key={product.id} className="group flex flex-col">
-                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-surface-container-low border border-outline-variant/30 mb-4">
+                  <article key={product.id} className="group glass-card rounded-xl p-3.5 pb-5 flex flex-col hover:-translate-y-0.5">
+                    <div className="relative aspect-[4/5] w-full rounded-lg overflow-hidden bg-white/30 mb-4">
                       <button
                         type="button"
                         onClick={() => navigate('product', { productId: product.id })}
@@ -380,7 +382,7 @@ export function ShopPage() {
                         type="button"
                         aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
                         onClick={() => toggleWishlist(product.id)}
-                        className={`absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 backdrop-blur-xs flex items-center justify-center transition-colors ${
+                        className={`absolute top-3 right-3 w-9 h-9 rounded-full bg-white/65 backdrop-blur-md border border-white/80 flex items-center justify-center transition-colors ${
                           isWishlisted
                             ? 'text-primary'
                             : 'text-on-surface-variant hover:text-primary'
@@ -394,7 +396,7 @@ export function ShopPage() {
                       </button>
 
                       {product.badge && (
-                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-secondary text-on-secondary text-[11px] font-medium">
+                        <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-secondary/85 backdrop-blur-md text-on-secondary border border-white/25 text-[11px] font-medium">
                           {product.badge}
                         </span>
                       )}
@@ -403,7 +405,7 @@ export function ShopPage() {
                         <button
                           type="button"
                           onClick={() => openQuickView(product)}
-                          className="w-full py-2.5 rounded-lg bg-on-surface text-surface text-[13px] font-medium hover:bg-secondary transition-colors"
+                          className="w-full py-2.5 rounded-lg glass-btn-dark text-surface text-[13px] font-medium transition-colors"
                         >
                           Quick View
                         </button>

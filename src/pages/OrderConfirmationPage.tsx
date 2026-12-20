@@ -24,7 +24,7 @@ export function OrderConfirmationPage() {
 
   return (
     <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-8 py-12 md:py-16 animate-fade-in">
-      <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-10 md:p-12">
+      <section className="glass-surface rounded-2xl p-6 sm:p-10 md:p-12">
         {/* Header */}
         <div className="text-center max-w-xl mx-auto pb-10 border-b border-outline-variant/50">
           <div className="w-14 h-14 mx-auto mb-6 rounded-full bg-primary-container/20 border border-primary-container flex items-center justify-center">
@@ -108,7 +108,7 @@ export function OrderConfirmationPage() {
           </div>
 
           {/* Right Column */}
-          <div className="md:col-span-7 bg-surface-container-low/70 border border-outline-variant/40 rounded-lg p-6 md:p-8 flex flex-col justify-between">
+          <div className="md:col-span-7 bg-white/40 backdrop-blur-md border border-white/75 rounded-xl p-6 md:p-8 flex flex-col justify-between">
             <div>
               <h2 className="text-[11px] font-medium text-on-surface-variant uppercase tracking-[0.1em] mb-6">
                 Order Summary
@@ -175,14 +175,14 @@ export function OrderConfirmationPage() {
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg bg-on-surface text-surface text-[13px] font-medium hover:bg-secondary transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg glass-btn-dark text-surface text-[13px] font-medium transition-colors"
           >
             Continue Shopping
           </button>
           <button
             type="button"
             onClick={() => window.print()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg bg-transparent border border-primary-container text-on-surface text-[13px] font-medium hover:bg-surface-container-low transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-lg glass-btn-light text-on-surface text-[13px] font-medium transition-colors"
           >
             <Download className="w-4 h-4" />
             <span>Download Invoice</span>

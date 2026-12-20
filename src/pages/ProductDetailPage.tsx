@@ -77,13 +77,15 @@ export function ProductDetailPage() {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left 7 Columns: Gallery */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="aspect-[4/5] w-full bg-surface-container-low overflow-hidden border border-outline-variant/40">
-            <JewelryImage
-              src={activeImage}
-              alt={product.name}
-              fallbackLabel={product.name}
-              className="w-full h-full object-cover transition-opacity duration-300"
-            />
+          <div className="glass-surface rounded-2xl p-3">
+            <div className="aspect-[4/5] w-full rounded-xl bg-white/30 overflow-hidden">
+              <JewelryImage
+                src={activeImage}
+                alt={product.name}
+                fallbackLabel={product.name}
+                className="w-full h-full object-cover transition-opacity duration-300"
+              />
+            </div>
           </div>
 
           {galleryThumbs.length > 1 && (
@@ -93,16 +95,16 @@ export function ProductDetailPage() {
                   key={`${img}-${idx}`}
                   type="button"
                   onClick={() => setActiveImage(img)}
-                  className={`aspect-[4/5] bg-surface-container-low overflow-hidden transition-all ${
+                  className={`aspect-[4/5] rounded-xl p-1.5 glass-card overflow-hidden transition-all ${
                     activeImage === img
-                      ? 'border-2 border-primary'
-                      : 'border border-outline-variant hover:border-primary-container'
+                      ? 'ring-2 ring-primary'
+                      : 'opacity-85 hover:opacity-100'
                   }`}
                 >
                   <JewelryImage
                     src={img}
                     alt={`${product.name} view ${idx + 1}`}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover rounded-lg"
                   />
                 </button>
               ))}
@@ -111,8 +113,8 @@ export function ProductDetailPage() {
         </div>
 
         {/* Right 5 Columns: Sticky Purchase Module */}
-        <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-          <div className="space-y-3 border-b border-outline-variant pb-6">
+        <div className="lg:col-span-5 lg:sticky lg:top-24 glass-surface rounded-2xl p-6 sm:p-8 space-y-6">
+          <div className="space-y-3 border-b border-outline-variant/50 pb-6">
             <div className="flex items-center justify-between gap-4">
               <span className="inline-block bg-secondary text-on-secondary text-[11px] font-medium px-2.5 py-1 rounded uppercase tracking-[0.06em]">
                 {product.stock <= 0 ? 'Out of Stock' : product.badge || 'Certified'}
@@ -165,8 +167,8 @@ export function ProductDetailPage() {
                     onClick={() => setSelectedMetal(metal)}
                     className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg text-[13px] font-medium transition-all ${
                       isSelected
-                        ? 'border border-primary bg-surface-container-low text-on-surface'
-                        : 'border border-outline-variant bg-surface text-on-surface-variant hover:border-primary-container'
+                        ? 'border border-primary bg-white/75 backdrop-blur-md text-on-surface shadow-xs'
+                        : 'glass-input text-on-surface-variant hover:border-primary-container'
                     }`}
                   >
                     <span className={`w-3.5 h-3.5 rounded-full border border-outline ${swatchClass}`} />
@@ -199,8 +201,8 @@ export function ProductDetailPage() {
                     onClick={() => setSelectedLength(len)}
                     className={`py-2.5 px-3 rounded-lg text-[13px] font-medium transition-all ${
                       isSelected
-                        ? 'border border-primary bg-surface-container-low text-on-surface'
-                        : 'border border-outline-variant bg-surface text-on-surface-variant hover:border-primary-container'
+                        ? 'border border-primary bg-white/75 backdrop-blur-md text-on-surface shadow-xs'
+                        : 'glass-input text-on-surface-variant hover:border-primary-container'
                     }`}
                   >
                     {len}
@@ -218,8 +220,8 @@ export function ProductDetailPage() {
               onClick={handleAdd}
               className={`w-full py-3.5 px-6 rounded-lg text-[13px] font-medium tracking-[0.04em] transition-colors duration-200 flex items-center justify-center gap-2 ${
                 addedFeedback
-                  ? 'bg-secondary text-on-secondary'
-                  : 'bg-on-surface text-surface hover:bg-secondary disabled:bg-outline disabled:cursor-not-allowed'
+                  ? 'bg-secondary/90 text-on-secondary'
+                  : 'glass-btn-dark text-surface disabled:bg-outline disabled:cursor-not-allowed'
               }`}
             >
               {product.stock <= 0 ? (
@@ -240,7 +242,7 @@ export function ProductDetailPage() {
             <button
               type="button"
               onClick={() => openBooking(product.name)}
-              className="w-full py-3.5 px-6 rounded-lg bg-transparent border border-primary-container text-on-surface text-[13px] font-medium tracking-[0.04em] hover:bg-surface-container-low transition-colors duration-200"
+              className="w-full py-3.5 px-6 rounded-lg glass-btn-light text-on-surface text-[13px] font-medium tracking-[0.04em] transition-colors duration-200"
             >
               Book Private Viewing
             </button>
@@ -314,9 +316,9 @@ export function ProductDetailPage() {
               key={item.id}
               type="button"
               onClick={() => navigate('product', { productId: item.id })}
-              className="group block text-left space-y-3"
+              className="group glass-card rounded-xl p-3 pb-4 block text-left space-y-3 hover:-translate-y-0.5"
             >
-              <div className="aspect-[4/5] bg-surface-container-low overflow-hidden border border-primary-container/20">
+              <div className="aspect-[4/5] rounded-lg bg-white/30 overflow-hidden">
                 <JewelryImage
                   src={item.image}
                   alt={item.name}
@@ -324,7 +326,7 @@ export function ProductDetailPage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="space-y-1">
+              <div className="space-y-1 px-1">
                 <h3 className="font-editorial text-[20px] leading-[26px] font-medium text-on-surface group-hover:text-primary transition-colors">
                   {item.name}
                 </h3>
@@ -340,11 +342,11 @@ export function ProductDetailPage() {
       {/* Size Guide Modal */}
       {sizeGuideOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4 animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/30 backdrop-blur-md p-4 animate-fade-in"
           onClick={() => setSizeGuideOpen(false)}
         >
           <div
-            className="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-md w-full p-6 shadow-xl"
+            className="glass-modal rounded-2xl max-w-md w-full p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between pb-3 border-b border-outline-variant/60">

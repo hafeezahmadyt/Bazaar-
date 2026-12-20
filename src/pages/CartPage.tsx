@@ -55,7 +55,7 @@ export function CartPage() {
       </div>
 
       {cart.length === 0 ? (
-        <div className="py-20 text-center bg-surface-container-lowest border border-outline-variant/50 rounded-lg px-6">
+        <div className="py-20 text-center glass-surface rounded-2xl px-6">
           <ShoppingBag className="w-10 h-10 text-outline mx-auto mb-4 stroke-[1.25]" />
           <h2 className="font-editorial text-[26px] text-on-surface mb-2">
             Your shopping bag is currently empty
@@ -66,7 +66,7 @@ export function CartPage() {
           <button
             type="button"
             onClick={() => navigate('shop', { search: '' })}
-            className="px-8 py-3 bg-on-surface text-surface text-[13px] font-medium rounded-lg hover:bg-secondary transition-colors"
+            className="px-8 py-3 glass-btn-dark text-surface text-[13px] font-medium rounded-lg transition-colors"
           >
             Explore Collection
           </button>
@@ -81,7 +81,7 @@ export function CartPage() {
               return (
                 <article
                   key={`${item.productId}-${item.selectedMetal}-${item.selectedLength}`}
-                  className="bg-surface-container-lowest border border-outline-variant/40 rounded-lg p-5 md:p-6 flex flex-col sm:flex-row gap-6 transition-colors duration-200"
+                  className="glass-card rounded-xl p-5 md:p-6 flex flex-col sm:flex-row gap-6"
                 >
                   <button
                     type="button"
@@ -122,7 +122,7 @@ export function CartPage() {
 
                     <div className="flex items-center justify-between mt-6 pt-4 border-t border-outline-variant/30">
                       {/* Quantity Stepper */}
-                      <div className="inline-flex items-center border border-outline-variant rounded bg-surface">
+                      <div className="inline-flex items-center glass-input rounded-lg">
                         <button
                           type="button"
                           aria-label="Decrease quantity"
@@ -158,7 +158,7 @@ export function CartPage() {
             })}
 
             {/* Complimentary Luxury Gift Wrapping */}
-            <div className="bg-surface-container-low border border-outline-variant/40 rounded-lg p-5 md:p-6 space-y-4">
+            <div className="glass-surface rounded-xl p-5 md:p-6 space-y-4">
               <label className="flex items-start gap-4 cursor-pointer">
                 <input
                   type="checkbox"
@@ -188,7 +188,7 @@ export function CartPage() {
                     value={giftNote}
                     onChange={(e) => setGiftNote(e.target.value)}
                     placeholder="Add an optional hand-calligraphed message..."
-                    className="w-full bg-surface border border-outline-variant rounded px-3.5 py-2 text-[13px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
+                    className="w-full glass-input rounded-lg px-3.5 py-2 text-[13px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none"
                   />
                 </div>
               )}
@@ -198,7 +198,7 @@ export function CartPage() {
           {/* Right 4 Columns: Order Summary */}
           <aside
             aria-label="Order Summary"
-            className="lg:col-span-4 bg-surface-container-lowest border border-outline-variant/50 rounded-lg p-6 md:p-8 lg:sticky lg:top-24"
+            className="lg:col-span-4 glass-surface rounded-2xl p-6 md:p-8 lg:sticky lg:top-24"
           >
             <h2 className="font-editorial text-[22px] leading-[30px] font-medium text-on-surface pb-4 border-b border-outline-variant/40">
               Order Summary
@@ -247,11 +247,11 @@ export function CartPage() {
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
                   placeholder="Try BAZAAR10"
-                  className="flex-1 bg-surface border border-outline-variant rounded px-3 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary"
+                  className="flex-1 glass-input rounded-lg px-3 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 border border-primary-container text-on-surface text-[13px] font-medium rounded hover:bg-surface-container-low transition-colors whitespace-nowrap"
+                  className="px-4 py-2.5 glass-btn-light text-on-surface text-[13px] font-medium rounded-lg transition-colors whitespace-nowrap"
                 >
                   Apply
                 </button>
@@ -264,7 +264,7 @@ export function CartPage() {
             <button
               type="button"
               onClick={() => navigate('checkout')}
-              className="w-full bg-on-surface text-surface py-3.5 px-6 rounded text-[13px] font-medium tracking-[0.06em] uppercase hover:bg-secondary transition-colors duration-200 flex items-center justify-center gap-2"
+              className="w-full glass-btn-dark text-surface py-3.5 px-6 rounded-lg text-[13px] font-medium tracking-[0.06em] uppercase transition-colors duration-200 flex items-center justify-center gap-2"
             >
               <span>Proceed to Checkout</span>
               <ArrowRight className="w-4 h-4" />

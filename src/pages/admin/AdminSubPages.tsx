@@ -50,7 +50,7 @@ export function AdminCustomersPage() {
         </h1>
       </header>
 
-      <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg overflow-hidden">
+      <section className="glass-surface rounded-xl overflow-hidden">
         <div className="px-6 py-4 border-b border-outline-variant/60">
           <h2 className="text-[17px] font-medium text-on-surface">Client Directory</h2>
         </div>
@@ -99,7 +99,7 @@ export function AdminCustomersPage() {
         </div>
       </section>
 
-      <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+      <section className="glass-surface rounded-xl p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-[17px] font-medium text-on-surface">
             Private Viewing Appointments
@@ -180,7 +180,7 @@ export function AdminAnalyticsPage() {
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+        <div className="glass-card rounded-xl p-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface-variant mb-2">
             Total Vault Valuation
           </p>
@@ -190,7 +190,7 @@ export function AdminAnalyticsPage() {
           <p className="text-[13px] text-on-surface-variant mt-1">At current retail valuation</p>
         </div>
 
-        <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+        <div className="glass-card rounded-xl p-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface-variant mb-2">
             Active SKUs
           </p>
@@ -200,7 +200,7 @@ export function AdminAnalyticsPage() {
           <p className="text-[13px] text-on-surface-variant mt-1">Cataloged heirloom pieces</p>
         </div>
 
-        <div className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+        <div className="glass-card rounded-xl p-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface-variant mb-2">
             Gross Order Volume
           </p>
@@ -211,7 +211,7 @@ export function AdminAnalyticsPage() {
         </div>
       </div>
 
-      <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 space-y-5">
+      <section className="glass-surface rounded-xl p-6 space-y-5">
         <div className="flex items-center gap-2">
           <MapPin className="w-4 h-4 text-primary" />
           <h2 className="text-[18px] font-medium text-on-surface">Revenue by City</h2>
@@ -261,7 +261,7 @@ export function AdminSettingsPage() {
 
       <form
         onSubmit={handleSave}
-        className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-8 space-y-5"
+        className="glass-surface rounded-2xl p-6 sm:p-8 space-y-5"
       >
         <div>
           <label className="block text-[13px] font-medium text-on-surface mb-1.5">
@@ -271,7 +271,7 @@ export function AdminSettingsPage() {
             type="text"
             value={maisonName}
             onChange={(e) => setMaisonName(e.target.value)}
-            className="w-full px-4 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+            className="w-full px-4 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
           />
         </div>
         <div>
@@ -282,7 +282,7 @@ export function AdminSettingsPage() {
             type="email"
             value={conciergeEmail}
             onChange={(e) => setConciergeEmail(e.target.value)}
-            className="w-full px-4 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+            className="w-full px-4 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
           />
         </div>
         <div>
@@ -293,13 +293,13 @@ export function AdminSettingsPage() {
             type="text"
             value={iban}
             onChange={(e) => setIban(e.target.value)}
-            className="w-full px-4 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary tabular-nums"
+            className="w-full px-4 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none tabular-nums"
           />
         </div>
         <div className="pt-3">
           <button
             type="submit"
-            className="px-6 py-2.5 bg-on-surface text-surface rounded-lg text-[13px] font-medium hover:bg-secondary transition-colors"
+            className="px-6 py-2.5 glass-btn-dark text-surface rounded-lg text-[13px] font-medium transition-colors"
           >
             Save Preferences
           </button>

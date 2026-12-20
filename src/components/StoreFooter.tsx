@@ -4,7 +4,7 @@ export function StoreFooter() {
   const { navigate, openBooking } = useStore();
 
   return (
-    <footer className="w-full bg-surface-container-low border-t border-outline-variant mt-auto no-print">
+    <footer className="w-full glass-band border-t mt-auto no-print">
       <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-outline-variant/50">
           <div className="md:col-span-5 space-y-3">

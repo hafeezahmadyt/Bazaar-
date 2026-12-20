@@ -10,14 +10,14 @@ export function QuickViewModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/30 backdrop-blur-md p-4 animate-fade-in"
       onClick={closeQuickView}
       role="dialog"
       aria-modal="true"
       aria-labelledby="qv-title"
     >
       <div
-        className="bg-surface border border-outline-variant rounded-xl max-w-2xl w-full overflow-hidden grid grid-cols-1 md:grid-cols-2 shadow-xl"
+        className="glass-modal rounded-2xl max-w-2xl w-full overflow-hidden grid grid-cols-1 md:grid-cols-2"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="bg-surface-container-low aspect-[4/5] md:aspect-auto md:min-h-[420px]">
@@ -66,7 +66,7 @@ export function QuickViewModal() {
                 addToCart(quickViewProduct);
                 closeQuickView();
               }}
-              className="w-full py-3 px-4 rounded-lg bg-on-surface text-surface text-[13px] font-medium tracking-[0.04em] hover:bg-secondary disabled:bg-outline disabled:cursor-not-allowed transition-colors"
+              className="w-full py-3 px-4 rounded-lg glass-btn-dark text-surface text-[13px] font-medium tracking-[0.04em] disabled:bg-outline disabled:cursor-not-allowed transition-colors"
             >
               {quickViewProduct.stock <= 0 ? 'Currently Out of Stock' : 'Add to Shopping Bag'}
             </button>
@@ -77,7 +77,7 @@ export function QuickViewModal() {
                 closeQuickView();
                 navigate('product', { productId: id });
               }}
-              className="w-full py-3 px-4 rounded-lg border border-primary-container text-on-surface text-[13px] font-medium tracking-[0.04em] hover:bg-surface-container-low transition-colors"
+              className="w-full py-3 px-4 rounded-lg glass-btn-light text-on-surface text-[13px] font-medium tracking-[0.04em] transition-colors"
             >
               View Full Details
             </button>

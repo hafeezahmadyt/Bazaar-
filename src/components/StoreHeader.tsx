@@ -68,7 +68,7 @@ export function StoreHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-surface/95 backdrop-blur-sm border-b border-outline-variant no-print">
+    <header className="sticky top-0 z-40 w-full glass-header no-print">
       <nav
         aria-label="Main Navigation"
         className="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-4 gap-4"
@@ -157,7 +157,7 @@ export function StoreHeader() {
             </button>
 
             {accountOpen && (
-              <div className="absolute right-0 mt-3 w-64 bg-surface-container-lowest border border-outline-variant rounded-lg shadow-lg py-2 z-50 animate-fade-in">
+              <div className="absolute right-0 mt-3 w-64 glass-modal rounded-xl py-2 z-50 animate-fade-in">
                 <div className="px-4 py-2.5 border-b border-outline-variant/50">
                   <p className="font-editorial text-sm text-on-surface">Private Client & Maison</p>
                   <p className="text-[11px] text-on-surface-variant mt-0.5">
@@ -234,7 +234,7 @@ export function StoreHeader() {
 
       {/* Expandable Mobile/Tablet Search Bar */}
       {searchOpen && (
-        <div className="lg:hidden border-t border-outline-variant/50 bg-surface px-4 sm:px-8 py-3 animate-fade-in">
+        <div className="lg:hidden border-t border-white/60 bg-white/45 backdrop-blur-xl px-4 sm:px-8 py-3 animate-fade-in">
           <form onSubmit={handleSearchSubmit} className="flex items-center gap-3 max-w-7xl mx-auto">
             <Search className="w-4 h-4 text-on-surface-variant shrink-0" />
             <input
@@ -257,7 +257,7 @@ export function StoreHeader() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-outline-variant/60 bg-surface px-4 py-4 space-y-1 animate-fade-in">
+        <div className="md:hidden border-t border-white/60 bg-white/50 backdrop-blur-xl px-4 py-4 space-y-1 animate-fade-in">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.label}

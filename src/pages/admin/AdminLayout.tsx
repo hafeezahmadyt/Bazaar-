@@ -33,18 +33,18 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-background text-on-background">
+    <div className="flex min-h-screen w-full bg-transparent text-on-background">
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-on-surface/25 z-30 lg:hidden"
+          className="fixed inset-0 bg-on-surface/25 backdrop-blur-xs z-30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
       {/* SideNavBar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-40 h-screen w-60 shrink-0 bg-surface-container-low border-r border-outline-variant transform transition-transform duration-200 ease-out no-print ${
+        className={`fixed lg:sticky top-0 left-0 z-40 h-screen w-60 shrink-0 glass-sidebar transform transition-transform duration-200 ease-out no-print ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
@@ -137,7 +137,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       {/* Main Content Wrapper */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Mobile Admin Top Bar */}
-        <div className="lg:hidden sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-surface/95 backdrop-blur-xs border-b border-outline-variant/60 no-print">
+        <div className="lg:hidden sticky top-0 z-20 flex items-center justify-between px-4 py-3 glass-header no-print">
           <div className="flex items-center gap-3">
             <button
               type="button"

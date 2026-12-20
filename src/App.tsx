@@ -44,7 +44,7 @@ function AppContent() {
     }
 
     return (
-      <div className="min-h-screen flex flex-col bg-surface text-on-surface">
+      <div className="min-h-screen flex flex-col bg-transparent text-on-surface">
         <StoreHeader />
         {route === 'home' && <HomePage />}
         {route === 'shop' && <ShopPage />}

@@ -7,7 +7,7 @@ export function Toast() {
 
   return (
     <div
-      className="fixed bottom-6 right-6 z-50 max-w-sm bg-on-surface text-surface px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 animate-fade-in no-print"
+      className="fixed bottom-6 right-6 z-50 max-w-sm glass-toast text-surface px-4 py-3 rounded-xl flex items-center gap-3 animate-fade-in no-print"
       role="status"
       aria-live="polite"
     >

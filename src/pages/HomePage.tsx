@@ -97,12 +97,12 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Measured Ivory Scrim for High Text Legibility */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-surface/92 via-surface/55 to-transparent" />
+          {/* Soft Ivory Glass Scrim for High Text Legibility */}
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-surface/75 via-surface/32 to-transparent" />
         </div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 py-20 lg:py-24">
-          <div className="max-w-xl space-y-6">
+          <div className="max-w-xl glass-hero-panel rounded-2xl p-8 sm:p-10 space-y-6">
             <p className="text-[11px] font-medium text-primary uppercase tracking-[0.14em]">
               Haute Joaillerie Collection
             </p>
@@ -116,13 +116,13 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() => navigate('shop', { search: '' })}
-                className="inline-flex items-center justify-center px-8 py-3.5 bg-on-surface text-surface text-[13px] font-medium tracking-[0.04em] rounded-lg hover:bg-secondary transition-colors duration-200 whitespace-nowrap"
+                className="inline-flex items-center justify-center px-8 py-3.5 glass-btn-dark text-surface text-[13px] font-medium tracking-[0.04em] rounded-lg transition-colors duration-200 whitespace-nowrap"
               >
                 Explore Collection
               </button>
               <a
                 href="#bridal"
-                className="inline-flex items-center justify-center px-8 py-3.5 bg-transparent border border-primary-container text-on-surface text-[13px] font-medium tracking-[0.04em] rounded-lg hover:bg-primary-container/10 transition-colors duration-200 whitespace-nowrap"
+                className="inline-flex items-center justify-center px-8 py-3.5 glass-btn-light text-on-surface text-[13px] font-medium tracking-[0.04em] rounded-lg transition-colors duration-200 whitespace-nowrap"
               >
                 Bridal Atelier
               </a>
@@ -157,9 +157,9 @@ export function HomePage() {
               key={cat.name}
               type="button"
               onClick={() => navigate('shop', { category: cat.name, search: '' })}
-              className="group block text-left"
+              className="group glass-card rounded-xl p-3 pb-4 block text-left hover:-translate-y-0.5"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low border border-outline-variant/30 mb-4">
+              <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-white/30 mb-3.5">
                 <JewelryImage
                   src={cat.image}
                   alt={cat.alt}
@@ -167,7 +167,7 @@ export function HomePage() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between px-1">
                 <h3 className="font-editorial text-[22px] leading-[30px] font-medium text-on-surface group-hover:text-primary transition-colors">
                   {cat.name}
                 </h3>
@@ -179,7 +179,7 @@ export function HomePage() {
       </section>
 
       {/* Featured Jewelry */}
-      <section className="w-full bg-surface-container-low py-20 border-y border-outline-variant/40" id="featured">
+      <section className="w-full glass-band py-20 border-y" id="featured">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div>
@@ -199,7 +199,7 @@ export function HomePage() {
             {featuredProducts.map((product) => (
               <article
                 key={product.id}
-                className="group bg-surface border border-primary-container/25 p-4 flex flex-col justify-between transition-colors duration-200 hover:border-primary-container"
+                className="group glass-card rounded-xl p-4 flex flex-col justify-between hover:-translate-y-0.5"
               >
                 <div>
                   <button
@@ -207,7 +207,7 @@ export function HomePage() {
                     onClick={() => navigate('product', { productId: product.id })}
                     className="block w-full text-left"
                   >
-                    <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+                    <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-white/30 mb-4">
                       <JewelryImage
                         src={product.image}
                         alt={product.name}
@@ -215,7 +215,7 @@ export function HomePage() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       {product.badge && (
-                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-secondary text-on-secondary text-[11px] font-medium tracking-[0.04em] rounded">
+                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-secondary/85 backdrop-blur-md text-on-secondary text-[11px] font-medium tracking-[0.04em] rounded border border-white/25">
                           {product.badge}
                         </span>
                       )}
@@ -276,7 +276,7 @@ export function HomePage() {
           {bestSellers.map((product) => (
             <article
               key={product.id}
-              className="group bg-surface border border-outline-variant/40 p-4 flex flex-col justify-between hover:border-primary-container transition-colors duration-200"
+              className="group glass-card rounded-xl p-4 flex flex-col justify-between hover:-translate-y-0.5"
             >
               <div>
                 <button
@@ -284,7 +284,7 @@ export function HomePage() {
                   onClick={() => navigate('product', { productId: product.id })}
                   className="block w-full text-left"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+                  <div className="relative aspect-[4/5] rounded-lg overflow-hidden bg-white/30 mb-4">
                     <JewelryImage
                       src={product.image}
                       alt={product.name}
@@ -292,7 +292,7 @@ export function HomePage() {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {product.badge && (
-                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-surface-container-low text-on-surface text-[11px] font-medium tracking-[0.04em] rounded border border-outline-variant/40">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/75 backdrop-blur-md text-on-surface text-[11px] font-medium tracking-[0.04em] rounded border border-white/80">
                         {product.badge}
                       </span>
                     )}
@@ -325,7 +325,7 @@ export function HomePage() {
       </section>
 
       {/* Bridal Collection Editorial Split Banner */}
-      <section className="w-full bg-on-secondary-fixed text-surface" id="bridal">
+      <section className="w-full glass-dark-panel text-surface" id="bridal">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-6 p-8 md:p-16 flex flex-col justify-center space-y-6">
             <p className="text-[11px] font-medium text-primary-container uppercase tracking-[0.14em]">
@@ -381,7 +381,7 @@ export function HomePage() {
           {TESTIMONIALS.map((item) => (
             <blockquote
               key={item.author}
-              className="bg-surface-container-low border border-outline-variant/40 p-8 flex flex-col justify-between"
+              className="glass-card rounded-xl p-8 flex flex-col justify-between"
             >
               <p className="font-editorial text-[20px] leading-[30px] text-on-surface italic mb-6">
                 "{item.quote}"

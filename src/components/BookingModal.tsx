@@ -34,14 +34,14 @@ export function BookingModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/30 backdrop-blur-md p-4 animate-fade-in"
       onClick={closeBooking}
       role="dialog"
       aria-modal="true"
       aria-labelledby="booking-title"
     >
       <div
-        className="bg-surface-container-lowest border border-outline-variant rounded-xl max-w-lg w-full p-6 sm:p-8 shadow-xl"
+        className="glass-modal rounded-2xl max-w-lg w-full p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-outline-variant/60">
@@ -81,7 +81,7 @@ export function BookingModal() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ayesha Khan"
-              className="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+              className="w-full px-3.5 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
             />
           </div>
 
@@ -96,7 +96,7 @@ export function BookingModal() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ayesha@example.com"
-                className="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                className="w-full px-3.5 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
               />
             </div>
             <div>
@@ -109,7 +109,7 @@ export function BookingModal() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+92 300 5550192"
-                className="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                className="w-full px-3.5 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
               />
             </div>
           </div>
@@ -122,7 +122,7 @@ export function BookingModal() {
               <select
                 value={salon}
                 onChange={(e) => setSalon(e.target.value as ViewingAppointment['salon'])}
-                className="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary"
+                className="w-full px-3.5 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none"
               >
                 <option value="Lahore Gulberg Salon">Lahore Gulberg Salon</option>
                 <option value="Karachi Clifton Salon">Karachi Clifton Salon</option>
@@ -138,7 +138,7 @@ export function BookingModal() {
                 required
                 value={preferredDate}
                 onChange={(e) => setPreferredDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary tabular-nums"
+                className="w-full px-3.5 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none tabular-nums"
               />
             </div>
           </div>
@@ -152,21 +152,21 @@ export function BookingModal() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Bridal suite styling, bespoke sizing, or gift inquiries..."
-              className="w-full px-3.5 py-2.5 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface focus:outline-none focus:border-primary resize-none"
+              className="w-full px-3.5 py-2.5 glass-input rounded-lg text-[14px] text-on-surface focus:outline-none resize-none"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/60">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant/40">
             <button
               type="button"
               onClick={closeBooking}
-              className="px-5 py-2.5 rounded-lg border border-outline-variant text-[13px] font-medium text-on-surface hover:bg-surface-container-low transition-colors"
+              className="px-5 py-2.5 rounded-lg glass-btn-light text-[13px] font-medium text-on-surface transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-on-surface text-surface text-[13px] font-medium hover:bg-secondary transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg glass-btn-dark text-surface text-[13px] font-medium transition-colors"
             >
               <Calendar className="w-4 h-4" />
               <span>Confirm Appointment</span>

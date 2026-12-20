@@ -94,7 +94,7 @@ export function OrderManagementPage() {
   return (
     <main className="flex-1 min-h-screen flex flex-col animate-fade-in">
       {/* Header */}
-      <header className="px-6 lg:px-8 pt-8 pb-0 border-b border-outline-variant/60 bg-surface">
+      <header className="px-6 lg:px-8 pt-8 pb-0 glass-header">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <p className="text-[11px] font-medium text-primary uppercase tracking-[0.12em] mb-1">
@@ -107,7 +107,7 @@ export function OrderManagementPage() {
           <button
             type="button"
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-primary-container bg-surface text-on-surface text-[13px] font-medium hover:bg-surface-container-low hover:border-primary transition-colors self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg glass-btn-light text-on-surface text-[13px] font-medium transition-colors self-start sm:self-auto"
           >
             <Download className="w-4 h-4" />
             <span>Export Orders</span>
@@ -148,7 +148,7 @@ export function OrderManagementPage() {
       {/* Content Canvas */}
       <section className="p-6 lg:p-8 flex-1 space-y-6">
         {/* Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/60">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 glass-surface p-4 rounded-xl">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -156,7 +156,7 @@ export function OrderManagementPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by Order ID, customer name, or city..."
-              className="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container"
+              className="w-full pl-10 pr-4 py-2 glass-input rounded-lg text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none"
             />
           </div>
           <div className="inline-flex items-center gap-2 text-[13px] text-on-surface-variant">
@@ -166,7 +166,7 @@ export function OrderManagementPage() {
         </div>
 
         {/* Orders Table */}
-        <div className="bg-surface-container-lowest rounded-lg border border-outline-variant/60 overflow-hidden">
+        <div className="glass-surface rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
@@ -278,10 +278,10 @@ export function OrderManagementPage() {
       {selectedOrder && (
         <>
           <div
-            className="fixed inset-0 bg-on-surface/25 backdrop-blur-[1px] z-40 animate-fade-in no-print"
+            className="fixed inset-0 bg-on-surface/25 backdrop-blur-sm z-40 animate-fade-in no-print"
             onClick={() => setSelectedOrderId(null)}
           />
-          <aside className="fixed top-0 right-0 h-full w-full max-w-md bg-surface border-l border-outline-variant z-50 flex flex-col justify-between p-6 shadow-xl overflow-y-auto animate-fade-in">
+          <aside className="fixed top-0 right-0 h-full w-full max-w-md glass-modal border-l z-50 flex flex-col justify-between p-6 overflow-y-auto animate-fade-in">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-outline-variant/60">
                 <div>

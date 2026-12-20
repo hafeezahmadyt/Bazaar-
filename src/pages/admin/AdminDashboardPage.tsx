@@ -70,7 +70,7 @@ export function AdminDashboardPage() {
   return (
     <div className="flex-1 flex flex-col animate-fade-in">
       {/* Top Header */}
-      <header className="sticky top-0 z-10 bg-surface/95 backdrop-blur-sm border-b border-outline-variant/60 px-6 lg:px-8 py-4">
+      <header className="sticky top-0 z-10 glass-header px-6 lg:px-8 py-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="font-editorial text-[28px] leading-[34px] font-medium text-on-surface">
@@ -87,7 +87,7 @@ export function AdminDashboardPage() {
                 aria-label="Date Range"
                 value={dateRange}
                 onChange={(e) => setDateRange(e.target.value as '30d' | '90d' | 'ytd')}
-                className="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-3.5 pr-9 py-2 text-[13px] font-medium text-on-surface focus:outline-none focus:border-primary"
+                className="appearance-none glass-input rounded-lg pl-3.5 pr-9 py-2 text-[13px] font-medium text-on-surface focus:outline-none"
               >
                 <option value="30d">Last 30 Days</option>
                 <option value="90d">This Quarter</option>
@@ -118,7 +118,7 @@ export function AdminDashboardPage() {
       <main className="flex-1 p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
         <div className="grid grid-cols-12 gap-6">
           {/* KPI 1 */}
-          <div className="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors">
+          <div className="col-span-12 sm:col-span-6 xl:col-span-3 glass-card rounded-xl p-6">
             <div className="flex items-center justify-between mb-4">
               <span className="text-[11px] font-medium text-on-surface-variant uppercase tracking-[0.06em]">
                 Total Revenue
@@ -138,7 +138,7 @@ export function AdminDashboardPage() {
           </div>
 
           {/* KPI 2 */}
-          <div className="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors">
+          <div className="col-span-12 sm:col-span-6 xl:col-span-3 glass-card rounded-xl p-6">
             <div className="flex items-center justify-between mb-4">
               <span className="text-[11px] font-medium text-on-surface-variant uppercase tracking-[0.06em]">
                 Total Orders
@@ -156,7 +156,7 @@ export function AdminDashboardPage() {
           </div>
 
           {/* KPI 3 */}
-          <div className="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors">
+          <div className="col-span-12 sm:col-span-6 xl:col-span-3 glass-card rounded-xl p-6">
             <div className="flex items-center justify-between mb-4">
               <span className="text-[11px] font-medium text-on-surface-variant uppercase tracking-[0.06em]">
                 Average Order Value
@@ -175,7 +175,7 @@ export function AdminDashboardPage() {
           </div>
 
           {/* KPI 4 */}
-          <div className="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors">
+          <div className="col-span-12 sm:col-span-6 xl:col-span-3 glass-card rounded-xl p-6">
             <div className="flex items-center justify-between mb-4">
               <span className="text-[11px] font-medium text-on-surface-variant uppercase tracking-[0.06em]">
                 Low Stock Alerts
@@ -193,7 +193,7 @@ export function AdminDashboardPage() {
           </div>
 
           {/* Revenue & Sales Performance Chart (8 cols) */}
-          <section className="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+          <section className="col-span-12 lg:col-span-8 glass-surface rounded-xl p-6">
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div>
                 <h2 className="text-[18px] font-medium text-on-surface">
@@ -313,7 +313,7 @@ export function AdminDashboardPage() {
           </section>
 
           {/* Category Sales Breakdown Donut (4 cols) */}
-          <section className="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 flex flex-col justify-between">
+          <section className="col-span-12 lg:col-span-4 glass-surface rounded-xl p-6 flex flex-col justify-between">
             <div>
               <h2 className="text-[18px] font-medium text-on-surface">
                 Category Sales Breakdown
@@ -376,7 +376,7 @@ export function AdminDashboardPage() {
           </section>
 
           {/* Recent Orders Table (8 cols) */}
-          <section className="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant/60 rounded-lg overflow-hidden">
+          <section className="col-span-12 lg:col-span-8 glass-surface rounded-xl overflow-hidden">
             <div className="px-6 py-5 border-b border-outline-variant/60 flex items-center justify-between">
               <div>
                 <h2 className="text-[18px] font-medium text-on-surface">Recent Orders</h2>
@@ -396,7 +396,7 @@ export function AdminDashboardPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-outline-variant/60 bg-surface-container-low/60">
+                  <tr className="border-b border-outline-variant/50 bg-white/40">
                     <th className="py-3.5 px-6 text-[11px] font-medium text-on-surface-variant uppercase tracking-[0.06em]">
                       Order ID
                     </th>
@@ -422,7 +422,7 @@ export function AdminDashboardPage() {
                     <tr
                       key={ord.id}
                       onClick={() => navigate('admin-orders')}
-                      className="hover:bg-surface-container-low transition-colors cursor-pointer"
+                      className="hover:bg-white/50 transition-colors cursor-pointer"
                     >
                       <td className="py-4 px-6 text-[13px] font-medium text-on-surface tabular-nums whitespace-nowrap">
                         {ord.id}
@@ -456,7 +456,7 @@ export function AdminDashboardPage() {
           </section>
 
           {/* Inventory Alerts (4 cols) */}
-          <section className="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 flex flex-col justify-between">
+          <section className="col-span-12 lg:col-span-4 glass-surface rounded-xl p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-5">
                 <div>

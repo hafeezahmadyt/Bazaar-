@@ -57,9 +57,9 @@ export function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface animate-fade-in">
+    <div className="min-h-screen flex flex-col bg-transparent animate-fade-in">
       {/* Minimalist Secure Checkout Header */}
-      <header className="w-full bg-surface sticky top-0 z-30 shadow-[0_1px_0_0_rgba(208,197,181,0.45)] no-print">
+      <header className="w-full glass-header sticky top-0 z-30 no-print">
         <div className="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-4">
           <button
             type="button"
@@ -101,7 +101,7 @@ export function CheckoutPage() {
           {/* Left 7 Columns: 3-Step Form */}
           <div className="lg:col-span-7 space-y-8">
             {/* Step 1: Contact & Shipping Address */}
-            <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+            <section className="glass-surface rounded-2xl p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
                 <span className="w-7 h-7 rounded-full bg-on-surface text-surface text-[11px] font-medium flex items-center justify-center tabular-nums">
                   1
@@ -122,7 +122,7 @@ export function CheckoutPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Zoya Mansoor"
-                    className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors"
+                    className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -135,7 +135,7 @@ export function CheckoutPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="zoya.mansoor@example.com"
-                    className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors"
+                    className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -148,7 +148,7 @@ export function CheckoutPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+92 300 8451290"
-                    className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors"
+                    className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -161,7 +161,7 @@ export function CheckoutPage() {
                     value={streetAddress}
                     onChange={(e) => setStreetAddress(e.target.value)}
                     placeholder="House 14-B, Street 7, Gulberg III"
-                    className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors"
+                    className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none transition-colors"
                   />
                 </div>
                 <div>
@@ -171,7 +171,7 @@ export function CheckoutPage() {
                   <select
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors"
+                    className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface focus:outline-none transition-colors"
                   >
                     <option value="Lahore">Lahore</option>
                     <option value="Karachi">Karachi</option>
@@ -191,14 +191,14 @@ export function CheckoutPage() {
                     value={postalCode}
                     onChange={(e) => setPostalCode(e.target.value)}
                     placeholder="54660"
-                    className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors tabular-nums"
+                    className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none transition-colors tabular-nums"
                   />
                 </div>
               </div>
             </section>
 
             {/* Step 2: Insured Delivery Method */}
-            <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+            <section className="glass-surface rounded-2xl p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
                 <span className="w-7 h-7 rounded-full bg-on-surface text-surface text-[11px] font-medium flex items-center justify-center tabular-nums">
                   2
@@ -210,10 +210,10 @@ export function CheckoutPage() {
 
               <div className="space-y-4">
                 <label
-                  className={`flex items-start justify-between gap-4 p-4 rounded-lg border cursor-pointer transition-colors ${
+                  className={`flex items-start justify-between gap-4 p-4 rounded-xl border cursor-pointer transition-colors ${
                     deliveryMethod === 'armored'
-                      ? 'border-primary-container bg-surface-container-low'
-                      : 'border-outline-variant/70 bg-surface hover:bg-surface-container-low'
+                      ? 'border-primary-container bg-white/70 backdrop-blur-md shadow-xs'
+                      : 'border-white/70 bg-white/35 backdrop-blur-sm hover:bg-white/55'
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -239,10 +239,10 @@ export function CheckoutPage() {
                 </label>
 
                 <label
-                  className={`flex items-start justify-between gap-4 p-4 rounded-lg border cursor-pointer transition-colors ${
+                  className={`flex items-start justify-between gap-4 p-4 rounded-xl border cursor-pointer transition-colors ${
                     deliveryMethod === 'boutique'
-                      ? 'border-primary-container bg-surface-container-low'
-                      : 'border-outline-variant/70 bg-surface hover:bg-surface-container-low'
+                      ? 'border-primary-container bg-white/70 backdrop-blur-md shadow-xs'
+                      : 'border-white/70 bg-white/35 backdrop-blur-sm hover:bg-white/55'
                   }`}
                 >
                   <div className="flex items-start gap-3">
@@ -270,7 +270,7 @@ export function CheckoutPage() {
             </section>
 
             {/* Step 3: Payment Method */}
-            <section className="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+            <section className="glass-surface rounded-2xl p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
                 <span className="w-7 h-7 rounded-full bg-on-surface text-surface text-[11px] font-medium flex items-center justify-center tabular-nums">
                   3
@@ -281,10 +281,10 @@ export function CheckoutPage() {
               <div className="space-y-4">
                 {/* Credit / Debit Card */}
                 <div
-                  className={`border rounded-lg p-4 transition-colors ${
+                  className={`border rounded-xl p-4 transition-colors ${
                     paymentMethod === 'card'
-                      ? 'border-primary-container bg-surface-container-low'
-                      : 'border-outline-variant/70 bg-surface'
+                      ? 'border-primary-container bg-white/70 backdrop-blur-md shadow-xs'
+                      : 'border-white/70 bg-white/35 backdrop-blur-sm'
                   }`}
                 >
                   <label className="flex items-center justify-between cursor-pointer">
@@ -313,7 +313,7 @@ export function CheckoutPage() {
                           value={cardNumber}
                           onChange={(e) => setCardNumber(e.target.value)}
                           placeholder="4532 •••• •••• 8841"
-                          className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container tabular-nums"
+                          className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none tabular-nums"
                         />
                       </div>
                       <div>
@@ -325,7 +325,7 @@ export function CheckoutPage() {
                           value={cardExpiry}
                           onChange={(e) => setCardExpiry(e.target.value)}
                           placeholder="08 / 28"
-                          className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container tabular-nums"
+                          className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none tabular-nums"
                         />
                       </div>
                       <div>
@@ -337,7 +337,7 @@ export function CheckoutPage() {
                           value={cardCvc}
                           onChange={(e) => setCardCvc(e.target.value)}
                           placeholder="419"
-                          className="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container tabular-nums"
+                          className="w-full glass-input rounded-lg px-4 py-2.5 text-[14px] text-on-surface placeholder:text-outline focus:outline-none tabular-nums"
                         />
                       </div>
                     </div>
@@ -346,10 +346,10 @@ export function CheckoutPage() {
 
                 {/* Bank Transfer */}
                 <div
-                  className={`border rounded-lg p-4 transition-colors ${
+                  className={`border rounded-xl p-4 transition-colors ${
                     paymentMethod === 'bank'
-                      ? 'border-primary-container bg-surface-container-low'
-                      : 'border-outline-variant/70 bg-surface'
+                      ? 'border-primary-container bg-white/70 backdrop-blur-md shadow-xs'
+                      : 'border-white/70 bg-white/35 backdrop-blur-sm'
                   }`}
                 >
                   <label className="flex items-center justify-between cursor-pointer">
@@ -383,10 +383,10 @@ export function CheckoutPage() {
 
                 {/* Cash on Delivery */}
                 <div
-                  className={`border rounded-lg p-4 transition-colors ${
+                  className={`border rounded-xl p-4 transition-colors ${
                     paymentMethod === 'cod'
-                      ? 'border-primary-container bg-surface-container-low'
-                      : 'border-outline-variant/70 bg-surface'
+                      ? 'border-primary-container bg-white/70 backdrop-blur-md shadow-xs'
+                      : 'border-white/70 bg-white/35 backdrop-blur-sm'
                   }`}
                 >
                   <label className="flex items-center justify-between cursor-pointer">
@@ -415,7 +415,7 @@ export function CheckoutPage() {
           </div>
 
           {/* Right 5 Columns: Sticky Order Summary */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-24 bg-surface-container-low border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+          <aside className="lg:col-span-5 lg:sticky lg:top-24 glass-surface rounded-2xl p-6 sm:p-8">
             <h2 className="font-editorial text-[22px] text-on-surface pb-4 border-b border-outline-variant/50">
               Order Summary
             </h2>
@@ -493,7 +493,7 @@ export function CheckoutPage() {
 
                 <button
                   type="submit"
-                  className="w-full mt-6 bg-on-surface text-surface hover:bg-secondary transition-colors duration-200 rounded-lg py-3.5 px-6 text-[13px] font-medium tracking-[0.06em] uppercase"
+                  className="w-full mt-6 glass-btn-dark text-surface transition-colors duration-200 rounded-lg py-3.5 px-6 text-[13px] font-medium tracking-[0.06em] uppercase"
                 >
                   Complete Order
                 </button>
