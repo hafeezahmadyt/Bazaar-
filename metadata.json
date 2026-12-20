@@ -1,0 +1,6 @@
+{
+  "name": "BAZAAR — Fine Jewelry Storefront & Admin",
+  "description": "Elegance in Every Detail. A luxury fine jewelry e-commerce storefront and executive admin portal featuring curated collections, shopping bag, secure checkout, inventory management, and order fulfillment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

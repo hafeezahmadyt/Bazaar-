@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BAZAAR — Secure Checkout</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#39466b",
+            "error": "#ba1a1a",
+            "secondary": "#3e665a",
+            "surface-variant": "#e5e2e1",
+            "on-secondary-fixed": "#002019",
+            "secondary-fixed-dim": "#a5cfc1",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary": "#735b25",
+            "on-tertiary": "#ffffff",
+            "background": "#fcf9f8",
+            "on-primary-fixed-variant": "#5a430f",
+            "on-secondary-fixed-variant": "#264e43",
+            "outline-variant": "#d0c5b5",
+            "tertiary-container": "#9facd7",
+            "on-primary-fixed": "#261a00",
+            "tertiary-fixed": "#dae1ff",
+            "on-tertiary-fixed": "#0b1a3d",
+            "inverse-surface": "#313030",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#533d09",
+            "outline": "#7f7668",
+            "inverse-primary": "#e3c282",
+            "surface-dim": "#dcd9d9",
+            "primary-fixed-dim": "#e3c282",
+            "on-surface-variant": "#4d463a",
+            "on-background": "#1c1b1b",
+            "on-secondary": "#ffffff",
+            "surface": "#fcf9f8",
+            "secondary-container": "#c0ecdd",
+            "tertiary-fixed-dim": "#b8c5f2",
+            "primary-container": "#c8a96b",
+            "surface-bright": "#fcf9f8",
+            "surface-container-highest": "#e5e2e1",
+            "secondary-fixed": "#c0ecdd",
+            "on-surface": "#1c1b1b",
+            "on-secondary-container": "#446c60",
+            "inverse-on-surface": "#f3f0ef",
+            "surface-container-low": "#f6f3f2",
+            "surface-container": "#f0edec",
+            "on-tertiary-container": "#334064",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#735b25",
+            "error-container": "#ffdad6",
+            "tertiary": "#505d84",
+            "primary-fixed": "#ffdea0",
+            "surface-container-high": "#ebe7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- Minimalist TopNavBar with Secure Checkout Indicator -->
+<header class="w-full bg-surface sticky top-0 z-30 shadow-[0_1px_0_0_rgba(208,197,181,0.35)]">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-4">
+<a class="text-headline-md font-headline-md text-on-surface tracking-widest uppercase font-bold" href="#">
+        BAZAAR
+      </a>
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="lock">lock</span>
+<span class="font-label-lg text-label-lg text-on-surface">Secure Checkout</span>
+</div>
+</div>
+</header>
+<!-- Main 12-Column Checkout Layout -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-8 lg:py-12">
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile lg:font-headline-lg text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+        Checkout
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+        Complimentary insured delivery &amp; white-glove presentation on every acquisition.
+      </p>
+</div>
+<form class="grid grid-cols-1 lg:grid-cols-12 gap-gutter lg:gap-12 items-start" id="checkout-form">
+<!-- Left 7 Columns: 3-Step Checkout Form -->
+<div class="lg:col-span-7 space-y-10">
+<!-- Step 1: Contact & Shipping Address -->
+<section aria-labelledby="step-1-heading" class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+<span class="w-7 h-7 rounded-full bg-on-surface text-surface font-label-sm text-label-sm flex items-center justify-center tabular-nums">1</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="step-1-heading">Contact &amp; Shipping Address</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div class="sm:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="full-name">Full Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="full-name" name="fullName" placeholder="Zoya Mansoor" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="email">Email Address</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="email" name="email" placeholder="zoya.mansoor@example.com" required="" type="email"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="phone">Phone Number</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="phone" name="phone" placeholder="+92 300 8451290" required="" type="tel"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="street-address">Street Address</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="street-address" name="streetAddress" placeholder="House 14-B, Street 7, Gulberg III" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="city">City</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="city" name="city" required="">
+<option value="Lahore">Lahore</option>
+<option value="Karachi">Karachi</option>
+<option value="Islamabad">Islamabad</option>
+<option value="Rawalpindi">Rawalpindi</option>
+<option value="Faisalabad">Faisalabad</option>
+</select>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="postal-code">Postal Code</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors tabular-nums" id="postal-code" name="postalCode" placeholder="54660" required="" type="text"/>
+</div>
+</div>
+</section>
+<!-- Step 2: Insured Delivery Method -->
+<section aria-labelledby="step-2-heading" class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+<span class="w-7 h-7 rounded-full bg-on-surface text-surface font-label-sm text-label-sm flex items-center justify-center tabular-nums">2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="step-2-heading">Insured Delivery Method</h2>
+</div>
+<div class="space-y-4">
+<label class="delivery-option flex items-start justify-between gap-4 p-4 rounded-lg border border-primary-container bg-surface-container-low cursor-pointer transition-colors">
+<div class="flex items-start gap-3">
+<input checked="" class="mt-1 h-4 w-4 text-secondary border-on-surface focus:ring-primary-container" name="deliveryMethod" type="radio" value="armored"/>
+<div>
+<span class="block font-title-md text-title-md text-on-surface">Complimentary Armored Courier</span>
+<span class="block font-body-md text-body-md text-on-surface-variant mt-0.5">
+                    Signature-required, GPS-tracked armored transit with full Lloyd’s-backed insurance. Estimated 2–3 business days.
+                  </span>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-secondary whitespace-nowrap">Complimentary</span>
+</label>
+<label class="delivery-option flex items-start justify-between gap-4 p-4 rounded-lg border border-outline-variant/70 bg-surface cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="flex items-start gap-3">
+<input class="mt-1 h-4 w-4 text-secondary border-on-surface focus:ring-primary-container" name="deliveryMethod" type="radio" value="boutique"/>
+<div>
+<span class="block font-title-md text-title-md text-on-surface">Private Boutique Pickup</span>
+<span class="block font-body-md text-body-md text-on-surface-variant mt-0.5">
+                    Collect in person at our Lahore Gulberg or Karachi Clifton Salon with private viewing &amp; sizing.
+                  </span>
+</div>
+</div>
+<span class="font-label-lg text-label-lg text-secondary whitespace-nowrap">Complimentary</span>
+</label>
+</div>
+</section>
+<!-- Step 3: Payment Method -->
+<section aria-labelledby="step-3-heading" class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-outline-variant/40">
+<span class="w-7 h-7 rounded-full bg-on-surface text-surface font-label-sm text-label-sm flex items-center justify-center tabular-nums">3</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="step-3-heading">Payment Method</h2>
+</div>
+<div class="space-y-4">
+<!-- Credit / Debit Card -->
+<div class="payment-group border border-primary-container bg-surface-container-low rounded-lg p-4 transition-colors">
+<label class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-3">
+<input checked="" class="h-4 w-4 text-secondary border-on-surface focus:ring-primary-container" name="paymentMethod" type="radio" value="card"/>
+<span class="font-title-md text-title-md text-on-surface">Credit / Debit Card</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="credit_card">credit_card</span>
+</div>
+</label>
+<div class="mt-4 pt-4 border-t border-outline-variant/50 grid grid-cols-1 sm:grid-cols-2 gap-4" id="panel-card">
+<div class="sm:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="card-number">Card Number</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors tabular-nums" id="card-number" placeholder="4532 •••• •••• 8841" type="text"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="card-expiry">Expiry Date</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors tabular-nums" id="card-expiry" placeholder="08 / 28" type="text"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-1.5" for="card-cvc">Security Code</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors tabular-nums" id="card-cvc" placeholder="419" type="text"/>
+</div>
+</div>
+</div>
+<!-- Bank Transfer -->
+<div class="payment-group border border-outline-variant/70 bg-surface rounded-lg p-4 transition-colors">
+<label class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-3">
+<input class="h-4 w-4 text-secondary border-on-surface focus:ring-primary-container" name="paymentMethod" type="radio" value="bank"/>
+<span class="font-title-md text-title-md text-on-surface">Bank Transfer (IBFT / RTGS)</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" data-icon="account_balance">account_balance</span>
+</label>
+<div class="hidden mt-4 pt-4 border-t border-outline-variant/50 font-body-md text-body-md text-on-surface-variant space-y-1" id="panel-bank">
+<p class="text-on-surface font-medium">BAZAAR Fine Jewelry (Pvt) Ltd</p>
+<p>IBAN: <span class="tabular-nums text-on-surface">PK48 HABB 0004 2970 1123 4501</span></p>
+<p>Your piece is reserved for 24 hours pending wire confirmation.</p>
+</div>
+</div>
+<!-- Cash on Delivery -->
+<div class="payment-group border border-outline-variant/70 bg-surface rounded-lg p-4 transition-colors">
+<label class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-3">
+<input class="h-4 w-4 text-secondary border-on-surface focus:ring-primary-container" name="paymentMethod" type="radio" value="cod"/>
+<span class="font-title-md text-title-md text-on-surface">Cash on Delivery</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant" data-icon="payments">payments</span>
+</label>
+<div class="hidden mt-4 pt-4 border-t border-outline-variant/50 font-body-md text-body-md text-on-surface-variant" id="panel-cod">
+                Available for verified addresses in Lahore, Karachi, and Islamabad. Our concierge will call to confirm prior to dispatch.
+              </div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right 5 Columns: Sticky Order Summary -->
+<aside class="lg:col-span-5 lg:sticky lg:top-24 bg-surface-container-low border border-outline-variant/60 rounded-lg p-6 sm:p-8">
+<h2 class="font-headline-sm text-headline-sm text-on-surface pb-4 border-b border-outline-variant/50">
+          Order Summary
+        </h2>
+<!-- Item List -->
+<ul class="divide-y divide-outline-variant/40 my-4">
+<li class="py-4 flex items-start gap-4">
+<div class="w-20 h-24 rounded-lg overflow-hidden bg-surface-container-lowest border border-outline-variant/40 shrink-0">
+<img class="w-full h-full object-cover" data-alt="A close-up editorial product photograph of an 18k yellow gold solitaire emerald-cut diamond ring resting on a warm ivory linen surface. Soft, diffused natural daylight highlights the crisp facets of the gemstone and the satin finish of the gold band. Minimalist luxury aesthetic with a muted ivory and champagne gold palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCErodxaecAU1WmaCYz8xmK2H9Ms78snF6cfddWsxk2lEvCokWkXmyEc1KCdZ7pSO0Omx0Ko-iGMPWZfpiJAR71vlRoHFEN2gG8XPg6MgwaYnzJrpYax9XwLWLyPklJ-USRTxpTpT2ofrhcIscY84a14rCXuXCIWRP_g1uO19E50J90aXNooYR8CU76IqOjub1yDvQ6HY0CINMI9MPHho1ou1rxpnvDdB2j-PyGVWAX"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-headline-sm text-[17px] leading-[24px] text-on-surface">Noor Solitaire Ring</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">18k Yellow Gold · 1.2ct</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Qty: 1</p>
+</div>
+<div class="font-body-md text-body-md text-on-surface tabular-nums whitespace-nowrap">
+              PKR 560,000
+            </div>
+</li>
+<li class="py-4 flex items-start gap-4">
+<div class="w-20 h-24 rounded-lg overflow-hidden bg-surface-container-lowest border border-outline-variant/40 shrink-0">
+<img class="w-full h-full object-cover" data-alt="A minimalist studio photograph of delicate 22k gold pearl drop earrings arranged on a matte cream stone pedestal. Gentle directional lighting casts subtle, soft shadows, emphasizing the warm luster of the pearls and fine gold metalwork. Quiet luxury jewelry aesthetic in ivory and champagne gold tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPJi9FFXgGfdtWKvUruRK2kCtU9BDnUyVkmFyRdldi7qpYTnIVZuCNL0vEsyZ8IoDILB51ruKgovrz4Sf0zOwrJ8wkNXV1ItFQCjH6IPi4WfkyBuf-HUIcwqk4cEitbSK3FeYvK8f1vp5npFaceFksT83BvBj-ZAlLLcItXDj0CbMFhBeavjGczEv-vrAK28kDeBXOGk5ZwlJayTJz21OfmLDBftwPmqNcze2j3FRu"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-headline-sm text-[17px] leading-[24px] text-on-surface">Sadaf Pearl Drops</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">22k Gold · South Sea Pearl</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Qty: 1</p>
+</div>
+<div class="font-body-md text-body-md text-on-surface tabular-nums whitespace-nowrap">
+              PKR 320,000
+            </div>
+</li>
+</ul>
+<!-- Totals -->
+<div class="border-t border-outline-variant/50 pt-4 space-y-3">
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span class="tabular-nums text-on-surface">PKR 880,000</span>
+</div>
+<div class="flex justify-between items-center font-body-md text-body-md text-on-surface-variant">
+<span>Insured Shipping</span>
+<span class="text-secondary font-medium">Complimentary</span>
+</div>
+<div class="flex justify-between items-baseline pt-3 border-t border-outline-variant/50">
+<span class="font-title-lg text-title-lg text-on-surface">Total</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">PKR 880,000</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full mt-6 bg-on-surface text-surface hover:bg-secondary transition-colors duration-200 rounded-lg py-3.5 px-6 font-label-lg text-label-lg tracking-wider uppercase cursor-pointer" id="complete-order-btn" type="submit">
+          Complete Order
+        </button>
+<!-- Confirmation Message (Hidden by default) -->
+<div class="hidden mt-4 p-4 rounded-lg bg-secondary-container text-on-secondary-container font-body-md text-body-md" id="order-confirmation">
+          Thank you. Your BAZAAR order has been received and our concierge will send your insured tracking details shortly.
+        </div>
+<!-- Trust & Certification Note -->
+<div class="mt-5 flex items-center justify-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary" data-icon="verified">verified</span>
+<span class="font-label-sm text-label-sm">GIA &amp; Hallmarked Authenticity Guaranteed</span>
+</div>
+</aside>
+</form>
+</main>
+<script>
+    // Delivery method selection styling
+    const deliveryOptions = document.querySelectorAll('.delivery-option');
+    deliveryOptions.forEach(option => {
+      const radio = option.querySelector('input[type="radio"]');
+      radio.addEventListener('change', () => {
+        deliveryOptions.forEach(opt => {
+          opt.classList.remove('border-primary-container', 'bg-surface-container-low');
+          opt.classList.add('border-outline-variant/70', 'bg-surface');
+        });
+        if (radio.checked) {
+          option.classList.remove('border-outline-variant/70', 'bg-surface');
+          option.classList.add('border-primary-container', 'bg-surface-container-low');
+        }
+      });
+    });
+
+    // Payment method selection & panel toggling
+    const paymentGroups = document.querySelectorAll('.payment-group');
+    const panels = {
+      card: document.getElementById('panel-card'),
+      bank: document.getElementById('panel-bank'),
+      cod: document.getElementById('panel-cod')
+    };
+
+    paymentGroups.forEach(group => {
+      const radio = group.querySelector('input[type="radio"]');
+      radio.addEventListener('change', () => {
+        paymentGroups.forEach(g => {
+          g.classList.remove('border-primary-container', 'bg-surface-container-low');
+          g.classList.add('border-outline-variant/70', 'bg-surface');
+        });
+        Object.values(panels).forEach(p => p.classList.add('hidden'));
+
+        if (radio.checked) {
+          group.classList.remove('border-outline-variant/70', 'bg-surface');
+          group.classList.add('border-primary-container', 'bg-surface-container-low');
+          if (panels[radio.value]) {
+            panels[radio.value].classList.remove('hidden');
+          }
+        }
+      });
+    });
+
+    // Form submission handler
+    document.getElementById('checkout-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('complete-order-btn');
+      const confirmation = document.getElementById('order-confirmation');
+      btn.textContent = 'Order Confirmed';
+      btn.disabled = true;
+      btn.classList.add('bg-secondary', 'cursor-default');
+      confirmation.classList.remove('hidden');
+    });
+  </script>
+</body></html>

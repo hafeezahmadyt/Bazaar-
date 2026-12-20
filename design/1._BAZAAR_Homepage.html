@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BAZAAR — Elegance in Every Detail</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#39466b",
+            "error": "#ba1a1a",
+            "secondary": "#3e665a",
+            "surface-variant": "#e5e2e1",
+            "on-secondary-fixed": "#002019",
+            "secondary-fixed-dim": "#a5cfc1",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary": "#735b25",
+            "on-tertiary": "#ffffff",
+            "background": "#fcf9f8",
+            "on-primary-fixed-variant": "#5a430f",
+            "on-secondary-fixed-variant": "#264e43",
+            "outline-variant": "#d0c5b5",
+            "tertiary-container": "#9facd7",
+            "on-primary-fixed": "#261a00",
+            "tertiary-fixed": "#dae1ff",
+            "on-tertiary-fixed": "#0b1a3d",
+            "inverse-surface": "#313030",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#533d09",
+            "outline": "#7f7668",
+            "inverse-primary": "#e3c282",
+            "surface-dim": "#dcd9d9",
+            "primary-fixed-dim": "#e3c282",
+            "on-surface-variant": "#4d463a",
+            "on-background": "#1c1b1b",
+            "on-secondary": "#ffffff",
+            "surface": "#fcf9f8",
+            "secondary-container": "#c0ecdd",
+            "tertiary-fixed-dim": "#b8c5f2",
+            "primary-container": "#c8a96b",
+            "surface-bright": "#fcf9f8",
+            "surface-container-highest": "#e5e2e1",
+            "secondary-fixed": "#c0ecdd",
+            "on-surface": "#1c1b1b",
+            "on-secondary-container": "#446c60",
+            "inverse-on-surface": "#f3f0ef",
+            "surface-container-low": "#f6f3f2",
+            "surface-container": "#f0edec",
+            "on-tertiary-container": "#334064",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#735b25",
+            "error-container": "#ffdad6",
+            "tertiary": "#505d84",
+            "primary-fixed": "#ffdea0",
+            "surface-container-high": "#ebe7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container/30 selection:text-on-surface">
+<!-- 1) Premium TopNavBar -->
+<header class="sticky top-0 z-40 w-full bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<nav class="flex justify-between items-center w-full max-w-7xl mx-auto px-8 py-4">
+<!-- Brand Wordmark -->
+<a class="text-headline-md font-headline-md text-on-surface dark:text-inverse-on-surface tracking-widest uppercase" href="#">
+        BAZAAR
+      </a>
+<!-- Center Navigation Links (Desktop) -->
+<div class="hidden md:flex items-center gap-8">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#categories">Necklaces</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#categories">Rings</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#categories">Earrings</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#categories">Bracelets</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#bridal">Collections</a>
+</div>
+<!-- Right Search & Trailing Icon Actions -->
+<div class="flex items-center gap-5">
+<div class="hidden lg:flex items-center border-b border-outline-variant focus-within:border-primary-container transition-colors duration-200 pb-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none p-0 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:ring-0 w-40" placeholder="Search fine jewelry..." type="text"/>
+</div>
+<button aria-label="Search" class="lg:hidden text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined text-[22px]">search</span>
+</button>
+<button aria-label="Account" class="text-on-surface-variant hover:text-primary transition-colors duration-200">
+<span class="material-symbols-outlined text-[22px]">person</span>
+</button>
+<button aria-label="Shopping Bag" class="relative text-on-surface-variant hover:text-primary transition-colors duration-200" id="bag-toggle-btn">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+<span class="absolute -top-1.5 -right-2 bg-secondary text-on-secondary font-label-sm text-label-sm w-4 h-4 rounded-full flex items-center justify-center" id="bag-count">2</span>
+</button>
+</div>
+</nav>
+</header>
+<main>
+<!-- 2) Cinematic Full-Width Jewelry Hero Section -->
+<section class="relative w-full min-h-[798px] flex items-center overflow-hidden bg-surface-container-low">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover object-center" data-alt="An editorial luxury jewelry photograph featuring an intricate 18k champagne gold, diamond, and deep emerald necklace resting on sculpted ivory travertine stone. Soft, directional gallery lighting highlights the brilliant facets of the emeralds and diamonds against a warm ivory white and muted cream background. The aesthetic is serene, minimalist, and high-fashion, evoking quiet luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQZwShJQc6v0UX-UQCdJR9n3LLZjuT1sa8onm4maFpNrcPZcjfMRqMqQVIg30aJjPSKjkORz99CdiPGI5CbNoPv_mcf3e3MV1_Sgt1Bl1D5n_3fZWaLfyfnTu-CVxMZtzsNhX3EkYzbvPKIzxr1DsiuXxAeoVvnwvHDR8tGCLhpw913q9EEpSelFbUNylNMqCAPdVXZOJQSIcf_ckunDcNY5MNliHa4YLtcrrvKEWL"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface/95 via-surface/70 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-8 py-24">
+<div class="max-w-xl space-y-6">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">
+            Haute Joaillerie Collection
+          </p>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+            Elegance in Every Detail
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+            Handcrafted heirlooms in 22k gold, conflict-free diamonds, and Colombian emeralds—designed to endure across generations.
+          </p>
+<div class="pt-4 flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center justify-center px-8 py-3.5 bg-on-surface text-surface font-label-lg text-label-lg rounded-lg hover:bg-secondary transition-colors duration-200" href="#featured">
+              Explore Collection
+            </a>
+<a class="inline-flex items-center justify-center px-8 py-3.5 bg-transparent border border-primary-container text-on-surface font-label-lg text-label-lg rounded-lg hover:bg-primary-container/10 transition-colors duration-200" href="#bridal">
+              Bridal Atelier
+            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 3) Shop by Category (4 Editorial Cards) -->
+<section class="w-full max-w-7xl mx-auto px-8 py-20" id="categories">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Curated Silhouettes</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+            Shop by Category
+          </h2>
+</div>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary border-b border-outline-variant pb-1 transition-colors duration-200 self-start md:self-auto" href="#featured">
+          View All Pieces
+        </a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Category 1: Necklaces -->
+<a class="group block" href="#featured">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low border border-outline-variant/30 mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist luxury editorial close-up of a delicate 18k champagne gold pendant necklace with a single emerald-cut diamond, resting on warm ivory linen. Soft natural daylight casts gentle shadows, emphasizing the refined craftsmanship and serene ivory white and gold palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfcGbf_iq24eANL2YhoCc09_jO2uHuMP-b1R_pqu97RnA6fajX1g0WUNrMsgzRq7mAH9vq31IOUF25WhtL4Ndd0W0DjC3M-QbZtQnxlaRXJFUUpYkqFXyWTXT9Tu_-75AIHMfenjtwK51_QTbJ_AGWLyJBVhSmpNk6hL_ZumvPLlV1nae3C5LoyxUm2sAnYR4iTUzxoQquHMRIIluto9dXP091lbqGPh0gZ4_4x0Hz"/>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Necklaces</h3>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform text-[20px]">arrow_forward</span>
+</div>
+</a>
+<!-- Category 2: Rings -->
+<a class="group block" href="#featured">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low border border-outline-variant/30 mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An editorial macro photograph of a solitaire diamond ring set in brushed champagne gold, balanced on a smooth cream marble pedestal. High-key studio lighting highlights the crisp facets of the stone against a clean ivory white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe4nR92M2xLrVqnYKJQtsALCTETcVPGN3PaTS-wuFhp2vk7DUbdUBD7FxlMFedccjOa9KIB4pg67lbaZMxPAOpHD21jkUt8d7Jr6mC9QjZxm4-0Uw3ih9SqXjA-1rtygRZhjkTFC1oXWONKkVEzdTYo4g2TB3xokHmYUkMMOPXvxxoPpS6NZbX3IMGFm2neaNdEBkTT_xXjshUT_BNZ4PPqVWvxLi2CVHIqYqDq_SV"/>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Rings</h3>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform text-[20px]">arrow_forward</span>
+</div>
+</a>
+<!-- Category 3: Earrings -->
+<a class="group block" href="#featured">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low border border-outline-variant/30 mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pair of sculptural 22k gold and pearl drop earrings arranged artfully on a warm beige limestone surface. Soft diffused lighting creates a calm, gallery-like luxury mood with subtle champagne gold reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGaJMvgU2v67ia0LLwcaQoP_fb8FH-IAUd5eItCQLtqG35K89bmXLSUtoG1aO5ocsD7oNk96IHaG9FMyRnjvXzJDH0JY_yUvpiMFefu9lKlzxX6MQv1u8cg_2k9KI_A_G42dYxlSAI6C-m0urKkZQHg83PYCAJOe82cwn8HsTzVYkYJd8k-SUiK7HwPfx7ziuO8IZ1LgVBwazCvxI2474sZ6IYlNIR-MowLh6zF--J"/>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Earrings</h3>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform text-[20px]">arrow_forward</span>
+</div>
+</a>
+<!-- Category 4: Bracelets -->
+<a class="group block" href="#featured">
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low border border-outline-variant/30 mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek diamond tennis bracelet in champagne gold draped across a minimalist ivory ceramic dish. Crisp editorial lighting accentuates the continuous line of diamonds against a serene, uncluttered background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMifOIUP-oMWN_ckFfXC-BQLDjoU4yjnpggvAZJ7eOpKAbg4VlTtjawVw5bvou21MGHRbZ7M7OssjMZHcijMAMDGbfepRdQ2S8fdbH69Cfkw5CcLdO7FDtf1KhOK_tMmMlTtDZNHGD-hrtk6nFEVq9IqPbe1uocBVAOU7KfAZZoLNOc8SycKZjEmM1x1ynw51Wbz0kpNTmUerZiB194XK3JDm1ZoW3F3wy1CrgpWvQ"/>
+</div>
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Bracelets</h3>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform text-[20px]">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+<!-- 4) Featured Jewelry Products (4-Column Grid with PKR Pricing) -->
+<section class="w-full bg-surface-container-low py-20 border-y border-outline-variant/40" id="featured">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">New Arrivals</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+              Featured Jewelry
+            </h2>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-3 py-1 bg-surface border border-outline-variant/50 rounded-lg font-label-sm text-label-sm text-on-surface">22k Gold</span>
+<span class="px-3 py-1 bg-surface border border-outline-variant/50 rounded-lg font-label-sm text-label-sm text-on-surface">VVS Diamonds</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product 1 -->
+<article class="group bg-surface border border-primary-container/25 p-4 flex flex-col justify-between transition-colors duration-200 hover:border-primary-container">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxury studio photograph of an 18k champagne gold and emerald-cut diamond pendant necklace on a pure ivory white pedestal. Soft, even lighting highlights the warm gold luster and crisp diamond brilliance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf2Tl8hze7Gt1T1LzjFiLDoiJN-nx3eUXbemWn0zC7LldeqvDjkU3M4YCYUF2fqy9kv6M5JQJ1cT_0BUIlxzDpT-KVqivEJgELTA9jviH3nFYBf5lxFlPjfKr5ABhsaFtTqPuwWHztKi35aVAguqn0L53Jl2QHcZT2WDRaHDWYfC1KpZkqQMqEcxkhzFmb165FFfz9PJshfdK6HcSSPYSWSCrkx8TsPliIJWrp0luD"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 bg-secondary text-on-secondary font-label-sm text-label-sm rounded-lg">
+                  Certified
+                </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">18k Gold • Diamond</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Zoya Solitaire Pendant</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 245,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Zoya Solitaire Pendant" data-price="245000">
+                + Add
+              </button>
+</div>
+</article>
+<!-- Product 2 -->
+<article class="group bg-surface border border-primary-container/25 p-4 flex flex-col justify-between transition-colors duration-200 hover:border-primary-container">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A refined studio shot of an emerald and pavé diamond halo ring crafted in 22k gold, resting on a matte ivory surface. The deep green emerald glows under soft editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH6_ttvRNBvtnJlSVPAzeu8MIUJILho7vDD2VnArfTOB5S6RMz3QuUfWzraz4Uo0YV2SNaJMSf5yxzjP5Sz9jjixzVLWY2E8uRathgpwJe_5IgUxcRpwQF9qKqaWZ9HkYsx9tbo1BCcYFye4hl3P1bGZGxcpBLeZUhFd179P5dKA1b_mFn5CrFUXeaKWhHbicOVAIS7Ef-T7sC0s4WQrttAN4VQVgla2KziwTFGwqw"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 bg-secondary text-on-secondary font-label-sm text-label-sm rounded-lg">
+                  In Stock
+                </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">22k Gold • Emerald</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Noor Emerald Ring</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 380,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Noor Emerald Ring" data-price="380000">
+                + Add
+              </button>
+</div>
+</article>
+<!-- Product 3 -->
+<article class="group bg-surface border border-primary-container/25 p-4 flex flex-col justify-between transition-colors duration-200 hover:border-primary-container">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pair of minimalist 18k champagne gold hoop earrings set with baguette diamonds, photographed on warm travertine stone in bright, airy gallery lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPhmjmT2PbaQDqMAGr7kg7_xrTUrXzmSQk32nz-m4q9S3Kj501bhBy7OKt0AJC6qINq7vgSCV_uv1uotH-BLiLVTSvJx1rgi6gwaX6nqef0T8WSRAqWttU3-9cIR68xR0DZktNlB-LWm2T1BDwxXpQVfAifUrLqIVqJIvOaK2WXCk2abRw2FSyz4b5x04byXPiTpZ3i3nuc9qM8QJAGu4acAnAFBMGkK9_6-zlOMVw"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">18k Gold • Baguette</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Aurelia Diamond Hoops</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 195,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Aurelia Diamond Hoops" data-price="195000">
+                + Add
+              </button>
+</div>
+</article>
+<!-- Product 4 -->
+<article class="group bg-surface border border-primary-container/25 p-4 flex flex-col justify-between transition-colors duration-200 hover:border-primary-container">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A delicate 22k gold cuff bracelet with subtle engraved filigree details, photographed on a neutral ivory linen backdrop with soft natural shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbI-3OhQ1IFsuHvUf7_qRN_XfzqkmkPj5OedLcvGvkzYyH6f-j1eBeCx8NgDHQIYfgK7ZiY-dh2Pb9rvfwHwG_Fx7zDYnH2iD_7NVGEZXkWbB0bHEoVDCfHYM8UYH3TupH_Cq8_zdmb4wOSfFuVlTVXS675STQ82tebAgjD_sPPUtO9T_Cu5Ca1XmnKLdO554Ujw2e8yltZfmsOBtmX82Ohzw4PFWEOd3guSbd6z4g"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">22k Gold • Heritage</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Meher Filigree Cuff</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 310,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Meher Filigree Cuff" data-price="310000">
+                + Add
+              </button>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 5) Best Sellers (4-Column Grid with PKR Pricing) -->
+<section class="w-full max-w-7xl mx-auto px-8 py-20">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Collector Favorites</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+            Best Sellers
+          </h2>
+</div>
+<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary border-b border-outline-variant pb-1 transition-colors duration-200 self-start md:self-auto" href="#featured">
+          Shop All Best Sellers
+        </a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Best Seller 1 -->
+<article class="group bg-surface border border-outline-variant/40 p-4 flex flex-col justify-between hover:border-primary-container transition-colors duration-200">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A classic 18k gold diamond tennis bracelet coiled gracefully on a smooth ivory stone block, illuminated by crisp studio lighting that reveals every facet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_qCCRWHyZIQa0lCRzx9KIgd5f7kwZRpS_jDymVYdPtxUcK3uC4vbDmqVvq6aqeOHe2Eprcsl6rXxMc-l6iQgtKtRBGocbynVJ-BsmxfDV2QQ2kXRSGu8v24yfn326YeYDXrn0SxA9jDwigBz7KnYqYbzJjs-LtAoh4CWwWp59TQ5Z3kCg7-3xXBji-9B-M2hGiDB6klRM7dj31kiSot8D0TEaf0IoGbD3wU2AItg6"/>
+<span class="absolute top-3 left-3 px-2.5 py-1 bg-surface-container-low text-on-surface font-label-sm text-label-sm rounded-lg border border-outline-variant/40">
+                Best Seller
+              </span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">18k Gold • 3.5ct</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Celeste Tennis Bracelet</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 520,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Celeste Tennis Bracelet" data-price="520000">
+              + Add
+            </button>
+</div>
+</article>
+<!-- Best Seller 2 -->
+<article class="group bg-surface border border-outline-variant/40 p-4 flex flex-col justify-between hover:border-primary-container transition-colors duration-200">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A pair of South Sea pearl and diamond stud earrings in champagne gold, photographed on a minimalist cream surface with soft gallery shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwbUbZ0PWoizoT3lW1AyNBN--4YzhaYQ5Witqr-o1JBqyUMdPhFKIfeVretcfDYpJlCh78mWpVkMce6W8sl-spff-6YNOTX8HCUb8uUl_5Ovy1pjS4GIUTkFW72YM7oanqkuBguMQAKnQOr4O3mxYW1bgyRUeULo9AKdFAYiOr_efteba4Iql6PSmzcXzQU5aEkcv5s13CDK1R6XbVYJ7ZJnaqv5VhrbTxNwM2GOJ7"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">18k Gold • Pearl</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Lumi Pearl Studs</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 145,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Lumi Pearl Studs" data-price="145000">
+              + Add
+            </button>
+</div>
+</article>
+<!-- Best Seller 3 -->
+<article class="group bg-surface border border-outline-variant/40 p-4 flex flex-col justify-between hover:border-primary-container transition-colors duration-200">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An architectural 22k gold signet ring with a flush-set marquise diamond, resting on warm beige sandstone in serene editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDB-jfQDufrN08XuUl030-9hGbPgV5ziSMYI21FjknS2qdE5GZ08Drsl7RMAkaeFFEtP5-GmKq1UBWnGLq-n8rMbh_3a1BFNkz9bYBE2Ac4WZjXsgj2tYCMH7810DewM-cQ7S-kKSXLD0jcRxeLkW2TGh0Z53fCc6mfHXH8TcNswnu37o0-oG4BOhaiYMK6w8JYb2IFHaoV8pmlYKeJh0hCekHgzraqyzwsLGb1MAil"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">22k Gold • Marquise</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Sovereign Signet Ring</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 215,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Sovereign Signet Ring" data-price="215000">
+              + Add
+            </button>
+</div>
+</article>
+<!-- Best Seller 4 -->
+<article class="group bg-surface border border-outline-variant/40 p-4 flex flex-col justify-between hover:border-primary-container transition-colors duration-200">
+<div>
+<div class="relative aspect-[4/5] overflow-hidden bg-surface-container-low mb-4">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A layered 18k champagne gold chain necklace with bezel-set diamonds, draped softly over an ivory plaster bust in diffused natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTAsLwfiiY2XbydnJOZHk0ojHBnbBhJusgOECcAQJ1Gw9QaDVwBDONgXNq2zodUO95_uNXJGpC_BK7Q-kjeFx-XnSTZCa3QW9GsWHUO2qFsjhBFqGqIGdcsDeLiOukTUJ2McSiV_-YQlHJakAL4eltt_sjOGuJ7pZZe-j4EL8EOAtUEKZNG6jX7Dz6UlPHBIcvjIyxF_9NBMgTyhRwCWzAmIOt2bXSdoAk2Ogvc89E"/>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">18k Gold • Layered</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Aria Bezel Chain</h3>
+</div>
+<div class="flex items-center justify-between pt-3 border-t border-outline-variant/30">
+<span class="font-title-md text-title-md text-on-surface tabular-nums">PKR 275,000</span>
+<button class="add-to-bag-btn font-label-lg text-label-lg text-primary hover:text-secondary transition-colors" data-name="Aria Bezel Chain" data-price="275000">
+              + Add
+            </button>
+</div>
+</article>
+</div>
+</section>
+<!-- 6) Bridal Collection Editorial Split Banner (Emerald Green & Champagne Gold) -->
+<section class="w-full bg-on-secondary-fixed text-surface" id="bridal">
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+<div class="lg:col-span-6 p-8 md:p-16 flex flex-col justify-center space-y-6">
+<p class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest">
+            The Bridal Atelier
+          </p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-surface">
+            Heirlooms for Your Forever
+          </h2>
+<p class="font-body-lg text-body-lg text-surface/80 max-w-md">
+            From bespoke polki chokers to certified solitaire engagement rings, our master artisans craft one-of-a-kind bridal suites tailored to your story.
+          </p>
+<div class="pt-4 flex flex-wrap gap-4">
+<a class="inline-flex items-center justify-center px-8 py-3.5 bg-primary-container text-on-primary-fixed font-label-lg text-label-lg rounded-lg hover:bg-primary-fixed transition-colors duration-200" href="#featured">
+              Explore Bridal Suite
+            </a>
+<a class="inline-flex items-center justify-center px-8 py-3.5 border border-primary-container text-primary-container font-label-lg text-label-lg rounded-lg hover:bg-primary-container/10 transition-colors duration-200" href="#testimonials">
+              Book Private Viewing
+            </a>
+</div>
+</div>
+<div class="lg:col-span-6 relative min-h-[420px] lg:min-h-[560px]">
+<img class="w-full h-full object-cover" data-alt="An opulent yet minimalist editorial photograph of a South Asian bridal jewelry set featuring an intricate 22k gold, uncut polki diamond, and emerald choker necklace displayed on deep emerald green velvet. Warm golden lighting creates a rich, regal contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzoQsVYhI2kshaE1YYByvb6VETJVjWDlHAtsTb4X1gWkRJPEkK1NeVNyFuXYWRvm5AeiSImLdyKfOJ9H_GLNRr8SSE0dezI_GH5ka6s6c5ZSvcL0maEDH0LzEsigtKYlIy2WPUZ7s8DKLQTPKImjInII1mN0A0KbnlvCtUEhkNd7SRd9G1V_r6BJEESj6dW2U4pUn8G6kDvfmw6kC9QBYit47vImsND6DuuFbJMzKG"/>
+</div>
+</div>
+</section>
+<!-- 7) Customer Testimonials -->
+<section class="w-full max-w-7xl mx-auto px-8 py-20" id="testimonials">
+<div class="text-center max-w-2xl mx-auto mb-14">
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-2">Clientele</p>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+          Words of Appreciation
+        </h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<blockquote class="bg-surface-container-low border border-outline-variant/40 p-8 flex flex-col justify-between">
+<p class="font-headline-sm text-headline-sm text-on-surface italic mb-6">
+            "The craftsmanship of my bridal emerald set was beyond anything I imagined. Every detail felt timeless and deeply personal."
+          </p>
+<footer class="font-label-lg text-label-lg text-on-surface-variant">
+            — Ayesha K., Lahore
+          </footer>
+</blockquote>
+<blockquote class="bg-surface-container-low border border-outline-variant/40 p-8 flex flex-col justify-between">
+<p class="font-headline-sm text-headline-sm text-on-surface italic mb-6">
+            "BAZAAR’s private consultation made selecting our engagement ring effortless. The diamond certification and finish are impeccable."
+          </p>
+<footer class="font-label-lg text-label-lg text-on-surface-variant">
+            — Zainab &amp; Omar, Karachi
+          </footer>
+</blockquote>
+<blockquote class="bg-surface-container-low border border-outline-variant/40 p-8 flex flex-col justify-between">
+<p class="font-headline-sm text-headline-sm text-on-surface italic mb-6">
+            "I wear the Zoya Solitaire Pendant every single day. Quiet luxury at its finest—subtle, luminous, and unmistakably refined."
+          </p>
+<footer class="font-label-lg text-label-lg text-on-surface-variant">
+            — Sana M., Islamabad
+          </footer>
+</blockquote>
+</div>
+</section>
+</main>
+<!-- 8) Elegant Multi-Column Footer -->
+<footer class="w-full bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="w-full max-w-7xl mx-auto px-8 py-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-outline-variant/50">
+<div class="md:col-span-5 space-y-3">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface tracking-widest uppercase block">
+            BAZAAR
+          </span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+            Fine jewelry crafted in 18k and 22k gold with ethically sourced gemstones. Designed for quiet permanence.
+          </p>
+</div>
+<div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-6">
+<div class="space-y-2.5">
+<p class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Maison</p>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">About</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#categories">Collections</a></li>
+</ul>
+</div>
+<div class="space-y-2.5">
+<p class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Client Care</p>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Care Guide</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Shipping &amp; Returns</a></li>
+</ul>
+</div>
+<div class="space-y-2.5">
+<p class="font-label-sm text-label-sm text-on-surface uppercase tracking-widest">Legal</p>
+<ul class="space-y-2">
+<li><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Contact</a></li>
+<li><a class="font-body-md text-body-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#">Privacy Policy</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+          © 2025 BAZAAR. Elegance in Every Detail.
+        </p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+          All prices in Pakistani Rupee (PKR)
+        </p>
+</div>
+</div>
+</footer>
+<script>
+    const bagCountEl = document.getElementById('bag-count');
+    let count = 2;
+    document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        count += 1;
+        bagCountEl.textContent = count;
+        const originalText = btn.textContent;
+        btn.textContent = 'Added';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1000);
+      });
+    });
+  </script>
+</body></html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BAZAAR — Executive Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#39466b",
+            "error": "#ba1a1a",
+            "secondary": "#3e665a",
+            "surface-variant": "#e5e2e1",
+            "on-secondary-fixed": "#002019",
+            "secondary-fixed-dim": "#a5cfc1",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary": "#735b25",
+            "on-tertiary": "#ffffff",
+            "background": "#fcf9f8",
+            "on-primary-fixed-variant": "#5a430f",
+            "on-secondary-fixed-variant": "#264e43",
+            "outline-variant": "#d0c5b5",
+            "tertiary-container": "#9facd7",
+            "on-primary-fixed": "#261a00",
+            "tertiary-fixed": "#dae1ff",
+            "on-tertiary-fixed": "#0b1a3d",
+            "inverse-surface": "#313030",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#533d09",
+            "outline": "#7f7668",
+            "inverse-primary": "#e3c282",
+            "surface-dim": "#dcd9d9",
+            "primary-fixed-dim": "#e3c282",
+            "on-surface-variant": "#4d463a",
+            "on-background": "#1c1b1b",
+            "on-secondary": "#ffffff",
+            "surface": "#fcf9f8",
+            "secondary-container": "#c0ecdd",
+            "tertiary-fixed-dim": "#b8c5f2",
+            "primary-container": "#c8a96b",
+            "surface-bright": "#fcf9f8",
+            "surface-container-highest": "#e5e2e1",
+            "secondary-fixed": "#c0ecdd",
+            "on-surface": "#1c1b1b",
+            "on-secondary-container": "#446c60",
+            "inverse-on-surface": "#f3f0ef",
+            "surface-container-low": "#f6f3f2",
+            "surface-container": "#f0edec",
+            "on-tertiary-container": "#334064",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#735b25",
+            "error-container": "#ffdad6",
+            "tertiary": "#505d84",
+            "primary-fixed": "#ffdea0",
+            "surface-container-high": "#ebe7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "headline-md": [
+              "Playfair Display"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Playfair Display"
+            ],
+            "headline-lg-mobile": [
+              "Playfair Display"
+            ],
+            "display-lg": [
+              "Playfair Display"
+            ],
+            "headline-sm": [
+              "Playfair Display"
+            ],
+            "title-lg": [
+              "Inter"
+            ],
+            "headline-lg": [
+              "Playfair Display"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "title-md": [
+              "Inter"
+            ]
+          },
+          "fontSize": {
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.06em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-lg": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "letterSpacing": "0.04em",
+                "fontWeight": "500"
+              }
+            ],
+            "display-lg-mobile": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "56px",
+              {
+                "lineHeight": "64px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "22px",
+              {
+                "lineHeight": "30px",
+                "fontWeight": "500"
+              }
+            ],
+            "title-lg": [
+              "18px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "40px",
+              {
+                "lineHeight": "48px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "title-md": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen w-full">
+<!-- Mobile Sidebar Overlay -->
+<div class="fixed inset-0 bg-on-surface/20 z-30 hidden lg:hidden" id="mobile-overlay" onclick="toggleSidebar()"></div>
+<!-- SideNavBar -->
+<aside class="fixed lg:sticky top-0 left-0 z-40 h-screen w-60 shrink-0 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out" id="sidebar">
+<div class="flex flex-col justify-between h-full p-6">
+<!-- Top Brand & Navigation -->
+<div>
+<div class="mb-10">
+<div class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface tracking-widest uppercase">BAZAAR</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Admin Portal</p>
+</div>
+<nav aria-label="Main Navigation" class="space-y-2">
+<a class="flex items-center gap-3 py-2.5 text-label-lg font-label-lg text-primary dark:text-inverse-primary border-l-2 border-primary dark:border-inverse-primary pl-3 font-medium hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-6 border-t border-outline-variant/50 space-y-2">
+<a class="flex items-center gap-3 py-2 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 py-2 text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Storefront</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0">
+<!-- Top Header -->
+<header class="sticky top-0 z-20 bg-surface/95 backdrop-blur-sm border-b border-outline-variant/60 px-6 lg:px-8 py-4">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<button aria-label="Toggle Menu" class="lg:hidden p-2 -ml-2 text-on-surface hover:bg-surface-container rounded-lg" onclick="toggleSidebar()">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Executive Overview</h1>
+<p class="font-body-md text-body-md text-on-surface-variant hidden sm:block">Elegance in Every Detail — Merchandising &amp; Atelier Performance</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Date Range Selector -->
+<div class="relative">
+<select aria-label="Date Range" class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-3.5 pr-9 py-2 font-label-lg text-label-lg text-on-surface focus:outline-none focus:border-primary cursor-pointer transition-colors" id="date-range">
+<option value="30d">Last 30 Days</option>
+<option value="90d">This Quarter</option>
+<option value="ytd">Year to Date</option>
+</select>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+<!-- Admin Profile -->
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/60">
+<img class="w-9 h-9 rounded-full object-cover border border-primary-container/50" data-alt="Editorial studio portrait of a refined South Asian woman in minimalist black tailored attire, warm ivory background, soft natural lighting, luxury fashion executive aesthetic, muted champagne and obsidian palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEqJHYqo_nA1asX3Jzk0PSbmMVtVIjU0vZ-YShh-NPxfVYowVcVm00bAjJ6tLRbk_y7HOMqb_PF4eotazTAVRb2ML9d0Yak9dlVb9TLPD4Qxt7lSbM0lWu1QJEE43YtJfW9FE6HdBBC4L05Y2elTU4tRPVQoxb5lvI1btvHXlDEcOlAGEt8zeeQydIAdeqNA1TMxI2Wb5UorD45P8iD1kbxhzYm4K7SBnFrILbn4wO"/>
+<div class="hidden sm:block text-left">
+<p class="font-label-lg text-label-lg text-on-surface leading-none">Amina Tariq</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Chief Merchandiser</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main 12-Column Dashboard Canvas -->
+<main class="flex-1 p-6 lg:p-8 max-w-[1600px] w-full mx-auto">
+<div class="grid grid-cols-12 gap-6">
+<!-- Row 1: 4 KPI Stat Cards -->
+<!-- KPI 1: Total Revenue -->
+<div class="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors duration-200">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Revenue</span>
+<span class="material-symbols-outlined text-[20px] text-primary">payments</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">PKR 14,850,000</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm tabular-nums">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                +18.4%
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">vs. prior period</span>
+</div>
+</div>
+<!-- KPI 2: Total Orders -->
+<div class="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors duration-200">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Total Orders</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">shopping_bag</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">142</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm tabular-nums">
+                18 bespoke pieces
+              </span>
+</div>
+</div>
+<!-- KPI 3: Average Order Value -->
+<div class="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors duration-200">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Average Order Value</span>
+<span class="material-symbols-outlined text-[20px] text-primary">diamond</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">PKR 104,577</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm tabular-nums">
+                +4.2%
+              </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">High-karat mix</span>
+</div>
+</div>
+<!-- KPI 4: Low Stock Alerts -->
+<div class="col-span-12 sm:col-span-6 xl:col-span-3 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 hover:border-primary-container transition-colors duration-200">
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Low Stock Alerts</span>
+<span class="material-symbols-outlined text-[20px] text-error">warning</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-on-surface tabular-nums">6</div>
+<div class="mt-3 flex items-center gap-2">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm">
+                Requires restock
+              </span>
+</div>
+</div>
+<!-- Row 2: Middle Row (8-col Line/Area Chart + 4-col Donut Chart) -->
+<!-- Revenue & Sales Performance (8 columns) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6">
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Revenue &amp; Sales Performance</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Daily gross revenue (PKR) vs. certified bespoke orders</p>
+</div>
+<div class="flex items-center gap-5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Revenue (PKR)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bespoke Volume</span>
+</div>
+</div>
+</div>
+<!-- Responsive SVG Area/Line Chart -->
+<div class="w-full h-72 relative">
+<svg aria-label="Revenue and Sales Performance Chart" class="w-full h-full overflow-visible" role="img" viewbox="0 0 760 260">
+<defs>
+<lineargradient id="goldAreaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#c8a96b" stop-opacity="0.28"></stop>
+<stop offset="100%" stop-color="#c8a96b" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Gridlines -->
+<g stroke="#d0c5b5" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1">
+<line x1="48" x2="740" y1="20" y2="20"></line>
+<line x1="48" x2="740" y1="75" y2="75"></line>
+<line x1="48" x2="740" y1="130" y2="130"></line>
+<line x1="48" x2="740" y1="185" y2="185"></line>
+<line stroke-dasharray="0" x1="48" x2="740" y1="230" y2="230"></line>
+</g>
+<!-- Y-Axis Labels -->
+<g class="fill-on-surface-variant font-label-sm text-[11px]" text-anchor="end">
+<text x="40" y="24">2.0M</text>
+<text x="40" y="79">1.5M</text>
+<text x="40" y="134">1.0M</text>
+<text x="40" y="189">0.5M</text>
+<text x="40" y="234">0</text>
+</g>
+<!-- Area Fill (Champagne Gold) -->
+<path d="M 60 180 C 120 165, 160 125, 220 132 C 280 138, 320 90, 380 82 C 440 74, 490 102, 550 68 C 610 34, 670 46, 730 28 L 730 230 L 60 230 Z" fill="url(#goldAreaGradient)"></path>
+<!-- Primary Line (Champagne Gold) -->
+<path d="M 60 180 C 120 165, 160 125, 220 132 C 280 138, 320 90, 380 82 C 440 74, 490 102, 550 68 C 610 34, 670 46, 730 28" fill="none" stroke="#735b25" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Secondary Line (Emerald Green) -->
+<path d="M 60 205 C 120 198, 160 182, 220 176 C 280 170, 320 154, 380 148 C 440 142, 490 156, 550 130 C 610 108, 670 116, 730 96" fill="none" stroke="#3e665a" stroke-dasharray="5 4" stroke-linecap="round" stroke-width="2"></path>
+<!-- Data Points -->
+<g fill="#fcf9f8" stroke="#735b25" stroke-width="2">
+<circle cx="60" cy="180" r="3.5"></circle>
+<circle cx="220" cy="132" r="3.5"></circle>
+<circle cx="380" cy="82" r="3.5"></circle>
+<circle cx="550" cy="68" r="3.5"></circle>
+<circle cx="730" cy="28" fill="#735b25" r="4"></circle>
+</g>
+<!-- X-Axis Labels -->
+<g class="fill-on-surface-variant font-label-sm text-[11px]" text-anchor="middle">
+<text x="60" y="250">Week 1</text>
+<text x="220" y="250">Week 2</text>
+<text x="380" y="250">Week 3</text>
+<text x="550" y="250">Week 4</text>
+<text x="730" y="250">Current</text>
+</g>
+</svg>
+</div>
+</section>
+<!-- Category Sales Breakdown Donut Chart (4 columns) -->
+<section class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 flex flex-col justify-between">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Category Sales Breakdown</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Share of gross revenue by collection</p>
+</div>
+<!-- Donut SVG -->
+<div class="my-6 flex items-center justify-center relative">
+<svg aria-label="Category Sales Breakdown" class="w-44 h-44 -rotate-90" role="img" viewbox="0 0 180 180">
+<!-- Necklaces: 42% -->
+<circle cx="90" cy="90" fill="none" r="68" stroke="#735b25" stroke-dasharray="179.4 427.2" stroke-dashoffset="0" stroke-width="18"></circle>
+<!-- Rings: 28% -->
+<circle cx="90" cy="90" fill="none" r="68" stroke="#3e665a" stroke-dasharray="119.6 427.2" stroke-dashoffset="-179.4" stroke-width="18"></circle>
+<!-- Earrings: 18% -->
+<circle cx="90" cy="90" fill="none" r="68" stroke="#c8a96b" stroke-dasharray="76.9 427.2" stroke-dashoffset="-299" stroke-width="18"></circle>
+<!-- Bracelets: 12% -->
+<circle cx="90" cy="90" fill="none" r="68" stroke="#d0c5b5" stroke-dasharray="51.3 427.2" stroke-dashoffset="-375.9" stroke-width="18"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface tabular-nums">14.85M</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">PKR Total</span>
+</div>
+</div>
+<!-- Legend -->
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="font-body-md text-body-md text-on-surface">Necklaces</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">42%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-body-md text-body-md text-on-surface">Rings</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">28%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="font-body-md text-body-md text-on-surface">Earrings</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">18%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="font-body-md text-body-md text-on-surface">Bracelets</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">12%</span>
+</div>
+</div>
+</section>
+<!-- Row 3: Recent Orders Table (8 columns) + Inventory Alerts (4 columns) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant/60 rounded-lg overflow-hidden">
+<div class="px-6 py-5 border-b border-outline-variant/60 flex items-center justify-between">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Recent Orders</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Latest client acquisitions &amp; atelier dispatches</p>
+</div>
+<a class="font-label-lg text-label-lg text-primary hover:underline" href="#">View all orders</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 bg-surface-container-low/60">
+<th class="py-3.5 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase">Order ID</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Customer</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Jewelry Item</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Amount</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Status</th>
+<th class="py-3.5 px-6 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface tabular-nums">#BZ-8492</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Zainab Mansoor</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">22K Polki Emerald Choker</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right">PKR 485,000</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm">Delivered</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">14 May 2025</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface tabular-nums">#BZ-8491</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Bilal Qureshi</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">18K Solitaire Diamond Ring</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right">PKR 320,000</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">In Transit</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">14 May 2025</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface tabular-nums">#BZ-8490</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Mahira Siddiqui</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Champagne Pearl Drop Earrings</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right">PKR 112,500</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm">Delivered</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">13 May 2025</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface tabular-nums">#BZ-8489</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Hira Raza</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">22K Heritage Kada Bracelet</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right">PKR 245,000</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Pending</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">12 May 2025</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-6 font-label-lg text-label-lg text-on-surface tabular-nums">#BZ-8488</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Saadullah Khan</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">18K Emerald Signet Ring</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface tabular-nums text-right">PKR 168,000</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Processing</span>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant text-right tabular-nums">12 May 2025</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Inventory Alerts Summary (4 columns) -->
+<section class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-6 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-5">
+<div>
+<h2 class="font-title-lg text-title-lg text-on-surface">Inventory Alerts</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">6 pieces below threshold</p>
+</div>
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-error-container text-on-error-container font-label-lg text-label-lg tabular-nums">6</span>
+</div>
+<div class="divide-y divide-outline-variant/40">
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">22K Noor Polki Necklace</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: BZ-NK-014</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm tabular-nums shrink-0">1 left</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">18K Swat Emerald Studs</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: BZ-ER-089</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm tabular-nums shrink-0">2 left</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">22K Chandbali Jhumkas</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: BZ-ER-102</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm tabular-nums shrink-0">3 left</span>
+</div>
+<div class="py-3.5 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">18K Pavé Tennis Bracelet</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SKU: BZ-BR-041</p>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm tabular-nums shrink-0">3 left</span>
+</div>
+</div>
+</div>
+<button class="mt-6 w-full py-2.5 px-4 bg-on-surface text-surface rounded-lg font-label-lg text-label-lg hover:bg-secondary transition-colors duration-200 flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+<span>Manage Atelier Stock</span>
+</button>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+      const isClosed = sidebar.classList.contains('-translate-x-full');
+      if (isClosed) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+  </script>
+</body></html>

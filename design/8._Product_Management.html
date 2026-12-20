@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BAZAAR — Product &amp; Inventory Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#39466b",
+            "error": "#ba1a1a",
+            "secondary": "#3e665a",
+            "surface-variant": "#e5e2e1",
+            "on-secondary-fixed": "#002019",
+            "secondary-fixed-dim": "#a5cfc1",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary": "#735b25",
+            "on-tertiary": "#ffffff",
+            "background": "#fcf9f8",
+            "on-primary-fixed-variant": "#5a430f",
+            "on-secondary-fixed-variant": "#264e43",
+            "outline-variant": "#d0c5b5",
+            "tertiary-container": "#9facd7",
+            "on-primary-fixed": "#261a00",
+            "tertiary-fixed": "#dae1ff",
+            "on-tertiary-fixed": "#0b1a3d",
+            "inverse-surface": "#313030",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#533d09",
+            "outline": "#7f7668",
+            "inverse-primary": "#e3c282",
+            "surface-dim": "#dcd9d9",
+            "primary-fixed-dim": "#e3c282",
+            "on-surface-variant": "#4d463a",
+            "on-background": "#1c1b1b",
+            "on-secondary": "#ffffff",
+            "surface": "#fcf9f8",
+            "secondary-container": "#c0ecdd",
+            "tertiary-fixed-dim": "#b8c5f2",
+            "primary-container": "#c8a96b",
+            "surface-bright": "#fcf9f8",
+            "surface-container-highest": "#e5e2e1",
+            "secondary-fixed": "#c0ecdd",
+            "on-surface": "#1c1b1b",
+            "on-secondary-container": "#446c60",
+            "inverse-on-surface": "#f3f0ef",
+            "surface-container-low": "#f6f3f2",
+            "surface-container": "#f0edec",
+            "on-tertiary-container": "#334064",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#735b25",
+            "error-container": "#ffdad6",
+            "tertiary": "#505d84",
+            "primary-fixed": "#ffdea0",
+            "surface-container-high": "#ebe7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline z-30">
+<div class="flex flex-col justify-between h-full p-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 pb-8">
+<img alt="BAZAAR Admin Avatar" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-alt="Minimalist luxury monogram emblem for BAZAAR Admin Avatar, featuring refined champagne gold serif typography on a warm ivory background with soft editorial studio lighting and subtle matte paper texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhSGgwldu6Q4LbddnquiS5YCVowwAz5jgyMQ5HxxTUkSch9yMVdPtOznZR5LQVEHEJ9OVtl_yndUapi83JaQRdURKa1KR-9zPHUn7liwyzMwi5NBj4sxATsnhyDUcZCLIQpLsE6k9ZiPnWx1DTOFERAezm6nsfqC_fLTXwomZ677kXUdZ8NNaxbbqUztsgsNpt7OLYNGflVbYZphdR2JL4RyAK7UaTD001JOu89ceN"/>
+<div>
+<div class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface tracking-widest uppercase">BAZAAR</div>
+<div class="text-label-sm font-label-sm text-on-surface-variant">Admin Portal</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Admin Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-primary dark:text-inverse-primary border-l-2 border-primary dark:border-inverse-primary pl-3 font-medium bg-surface-container/60" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-6 border-t border-outline-variant space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pr-3 rounded-lg text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Storefront</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-60 min-w-0 bg-surface">
+<div class="max-w-[1440px] mx-auto px-8 py-8 space-y-6">
+<!-- Top Header -->
+<header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-1">Catalog &amp; Vault</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Product &amp; Inventory Management</h1>
+</div>
+<button class="inline-flex items-center gap-2 bg-on-surface text-surface-container-lowest hover:bg-secondary transition-colors duration-200 px-5 py-3 rounded-lg font-label-lg text-label-lg shrink-0" id="openAddModalBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Add New Jewelry</span>
+</button>
+</header>
+<!-- Summary KPI Strip -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-sm text-label-sm uppercase">Total Vault Pieces</span>
+<span class="material-symbols-outlined text-[18px] text-primary">diamond</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums">142</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Across 5 collections</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-sm text-label-sm uppercase">In Stock</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">check_circle</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums">118</div>
+<p class="font-body-md text-body-md text-secondary mt-1">Ready for dispatch</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-sm text-label-sm uppercase">Low Stock</span>
+<span class="material-symbols-outlined text-[18px] text-primary">warning</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums">16</div>
+<p class="font-body-md text-body-md text-primary mt-1">Requires atelier restock</p>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-5">
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-sm text-label-sm uppercase">Out of Stock</span>
+<span class="material-symbols-outlined text-[18px] text-error">error_outline</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface tabular-nums">8</div>
+<p class="font-body-md text-body-md text-error mt-1">Awaiting craftsmanship</p>
+</div>
+</section>
+<!-- Filter & Search Bar -->
+<section class="bg-surface-container-low border border-outline-variant/60 rounded-lg p-4">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+<!-- Search by SKU/Name -->
+<div class="md:col-span-5">
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1.5" for="searchInput">Search by SKU / Name</label>
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-0 transition-colors" id="searchInput" placeholder="e.g. BZR-NCK-014 or Zaynab Emerald..." type="text"/>
+</div>
+</div>
+<!-- Category Filter -->
+<div class="md:col-span-3">
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1.5" for="categoryFilter">Category</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 transition-colors" id="categoryFilter">
+<option value="all">All Categories</option>
+<option value="Necklaces">Necklaces</option>
+<option value="Rings">Rings</option>
+<option value="Earrings">Earrings</option>
+<option value="Bracelets">Bracelets</option>
+<option value="Collections">Collections</option>
+</select>
+</div>
+<!-- Stock Status Filter -->
+<div class="md:col-span-3">
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1.5" for="statusFilter">Stock Status</label>
+<select class="w-full px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0 transition-colors" id="statusFilter">
+<option value="all">All Statuses</option>
+<option value="In Stock">In Stock</option>
+<option value="Low Stock">Low Stock</option>
+<option value="Out of Stock">Out of Stock</option>
+</select>
+</div>
+<!-- Reset Filters -->
+<div class="md:col-span-1 flex justify-end">
+<button class="w-full md:w-auto px-3 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors flex items-center justify-center" id="resetFiltersBtn" title="Reset Filters" type="button">
+<span class="material-symbols-outlined text-[20px]">filter_alt_off</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 12-Column Data Table -->
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-lg overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface-container-low">
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase">Product</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">SKU</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Category</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Metal / Gemstone</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Price (PKR)</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Stock Level</th>
+<th class="py-3.5 px-4 font-label-sm text-label-sm text-on-surface-variant uppercase">Status</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/50" id="productTableBody">
+<!-- Row 1 -->
+<tr class="product-row hover:bg-surface-container-low transition-colors duration-150" data-category="Necklaces" data-name="Zaynab Emerald Choker" data-sku="BZR-NCK-014" data-status="In Stock">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<img alt="Zaynab Emerald Choker" class="w-12 h-12 rounded-lg object-cover border border-outline-variant/60 shrink-0" data-alt="Close-up editorial photograph of a handcrafted 22K yellow gold choker necklace set with deep Zambian emeralds and uncut polki diamonds, resting on a warm ivory linen surface with soft natural studio lighting and subtle champagne gold reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8wZ33Mr7iSgR1JFBW7Iisqieek12EsKSWRr6WIPB756EumFB63mKKqETt226wP_Zo3YiCQKKW2h1IEsGKo3wwh83jG2WN_QzNcNXzWu0xgxGNYPMnmzR9jGRDqziubr3j5n591dl14JNrVnQa7SQNpSskNT61_h5bAz_lT-ef1PJAfN6Fjr2RtkPQiNjFKCqPU0vVFPD0nRBXp-NJLG8BrtCfGpu10f0XIDJ8vD1g"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Zaynab Emerald Choker</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Royal Heritage</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">BZR-NCK-014</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Necklaces</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">22K Gold, Zambian Emerald</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">PKR 1,450,000</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 80%;"></div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">12</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm">In Stock</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors" title="Archive" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="product-row hover:bg-surface-container-low transition-colors duration-150" data-category="Rings" data-name="Noor Solitaire Diamond Ring" data-sku="BZR-RNG-089" data-status="Low Stock">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<img alt="Noor Solitaire Diamond Ring" class="w-12 h-12 rounded-lg object-cover border border-outline-variant/60 shrink-0" data-alt="Minimalist luxury macro photograph of a platinum solitaire ring featuring an oval-cut VVS1 diamond, displayed on a matte ivory pedestal with soft diffused daylight, clean architectural shadows, and warm champagne gold accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDimYjfHPMcmeJcbWYbXnb0vRlV_L0Z6A4KiW84QZogil5JptLrEdxbJjCg9XnCCP1M7imiiSKsSuJR6gUrGcipeZRQqNv-ANO1f2AQDKG9JqMRR-0MvPKczO6541GDfEN8fwXx0WjM_X7u7WpI_u01zxvqPLrfLtwEjWdYEFj-FXewRgE2P7IcXr6bbFuMlDDeEdzGYRHwG_56I4S3ZZhKjokKB9t3x-RUZbfotnqq"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Noor Solitaire Diamond Ring</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Bridal Atelier</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">BZR-RNG-089</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Rings</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">Platinum 950, 1.8ct Diamond</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">PKR 980,000</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 22%;"></div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">3</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Low Stock</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors" title="Archive" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="product-row hover:bg-surface-container-low transition-colors duration-150" data-category="Earrings" data-name="Mehrunisa Polki Jhumkas" data-sku="BZR-EAR-203" data-status="In Stock">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<img alt="Mehrunisa Polki Jhumkas" class="w-12 h-12 rounded-lg object-cover border border-outline-variant/60 shrink-0" data-alt="Editorial studio photograph of intricate 22K gold Polki jhumka drop earrings adorned with Basra pearls and delicate rubies, styled on warm ivory travertine stone under soft morning light in a serene luxury aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_9yPxT0jtOLzwVFeJXR5fDslD_Ams6XL1MWqlP3IOG5Vs9cLwV2mVZfYodAL6PCi-z3VCLKNXCQNUQPGKSp-JzkZPgj1PTfPLju0_WaNahXS-3RBrP1eiLydsUWuu9HuW8ilbe2NQuJqlkZklfI4n6RP3Cpn33OMGLrsEGpFdkVZIGhFM_78UAgBFdfd-sVJ9tsgbj-NUlDEVgchAB_ApSTrhCxQFf8-7-8ldCkb1"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Mehrunisa Polki Jhumkas</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Mughal Revival</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">BZR-EAR-203</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Earrings</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">22K Gold, Polki &amp; Pearl</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">PKR 620,000</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 65%;"></div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">9</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm">In Stock</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors" title="Archive" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="product-row hover:bg-surface-container-low transition-colors duration-150" data-category="Bracelets" data-name="Aurelia 22K Gold Cuff" data-sku="BZR-BRC-041" data-status="Out of Stock">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<img alt="Aurelia 22K Gold Cuff" class="w-12 h-12 rounded-lg object-cover border border-outline-variant/60 shrink-0" data-alt="Minimalist luxury product photograph of a sculptural brushed 22K champagne gold cuff bracelet with subtle pavé diamond edges, photographed on an ivory plaster block with soft directional studio lighting and quiet shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU64qZufzo2vayMCsK7WxxSBaNV9shT67vxswwqp6AAH18-jWOqP3FyPPiIkB49kY_9_RI8hLAvc-EFXvYbR8DAwEICAFqcEn215AwlNGvieYGd7Q8a9ten_vYkothqX9qbRL6hyAMiS_rCoRCfWINYxBcUlHwHFOTNDWOJwxWaxAMukQBxOrFI4bEa6Rd7Pzg6oVjZeH9eErjVHFrhJvxw-cTZvJH4axwLNlnScOk"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Aurelia 22K Gold Cuff</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Modernist</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">BZR-BRC-041</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Bracelets</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">22K Brushed Gold</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">PKR 485,000</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 0%;"></div>
+</div>
+<span class="font-label-lg text-label-lg text-error tabular-nums">0</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm">Out of Stock</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors" title="Archive" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="product-row hover:bg-surface-container-low transition-colors duration-150" data-category="Necklaces" data-name="Sultana Sapphire Pendant" data-sku="BZR-NCK-112" data-status="In Stock">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<img alt="Sultana Sapphire Pendant" class="w-12 h-12 rounded-lg object-cover border border-outline-variant/60 shrink-0" data-alt="Fine jewelry studio photograph of an 18K white gold pendant featuring a cushion-cut Kashmir blue sapphire surrounded by a delicate halo of round diamonds, resting on warm ivory silk with soft editorial lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA_8ZBRTIQauEZq0cpmTjV6Wp1Tu0KExVPGfu-UrsAxqht_-5oscvECB6hCPkzIcv5eWpl5Uvw2LhUalcSGbkC3EDuxq7r27lpyIY52QRi_YfQHxF8c5QjchY0TxYIh6ufkgpoOy5oAnsstYbiRqwW_FTOX-jMExxvPSCBPbaoBDC9AeT4Rgsgn8M8XVO6NGmyLz8IJdODk_-aJiesSfWSQSS4os95ZnWav_3IOvuz"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Sultana Sapphire Pendant</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Celestial</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">BZR-NCK-112</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Necklaces</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">18K White Gold, Sapphire</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">PKR 740,000</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 50%;"></div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">7</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm">In Stock</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors" title="Archive" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="product-row hover:bg-surface-container-low transition-colors duration-150" data-category="Earrings" data-name="Ruhani Pearl Drop Earrings" data-sku="BZR-EAR-178" data-status="Low Stock">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3.5">
+<img alt="Ruhani Pearl Drop Earrings" class="w-12 h-12 rounded-lg object-cover border border-outline-variant/60 shrink-0" data-alt="Minimalist editorial photograph of 18K champagne gold drop earrings featuring lustrous South Sea pearls suspended from slender diamond-set bars, presented on warm ivory limestone with soft natural light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5HHgMO9J5TL-Cdwjl0EScE11B46wmk_ajgrUPCOSkDmBc99FyJbSclSsz1LfbbsodcsDjsgMPRnjjRHqoKd0Q7cIxmwsmtUJadtSztlnvH21bba0F44onEoOAKgDNJDArQ8rwOvrUH1WVROnj5DnImqvXR-64ahVHR7RClJ1wl_kS7YVaDzUVEg5DYYUhbDWRs1VHXhZSlZS1xr9Q4Hxf0V0kYLYBkDQXFGviUdA6"/>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Ruhani Pearl Drop Earrings</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Lumière</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant tabular-nums">BZR-EAR-178</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface">Earrings</td>
+<td class="py-4 px-4 font-body-md text-body-md text-on-surface-variant">18K Gold, South Sea Pearl</td>
+<td class="py-4 px-4 font-title-md text-title-md text-on-surface text-right tabular-nums">PKR 315,000</td>
+<td class="py-4 px-4">
+<div class="flex items-center gap-2.5">
+<div class="w-20 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 15%;"></div>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface tabular-nums">2</span>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm">Low Stock</span>
+</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" title="Edit" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/40 transition-colors" title="Archive" type="button">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (Hidden by default) -->
+<div class="hidden py-16 px-6 text-center" id="emptyState">
+<span class="material-symbols-outlined text-[36px] text-outline mb-2">inventory_2</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">No jewelry pieces match your filters</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Try adjusting your SKU search, category, or stock status.</p>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-4 border-t border-outline-variant bg-surface-container-low">
+<p class="font-body-md text-body-md text-on-surface-variant" id="resultsCount">Showing <span class="font-medium text-on-surface tabular-nums">6</span> of <span class="font-medium text-on-surface tabular-nums">142</span> vault pieces</p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-colors" type="button">Previous</button>
+<button class="px-3 py-1.5 rounded-lg bg-on-surface text-surface-container-lowest text-label-lg font-label-lg tabular-nums" type="button">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-colors tabular-nums" type="button">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-colors tabular-nums" type="button">3</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest text-label-lg font-label-lg text-on-surface-variant hover:text-on-surface transition-colors" type="button">Next</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Add New Jewelry Modal -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 backdrop-blur-xs p-4" id="addJewelryModal">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl w-full max-w-lg p-6 shadow-xl">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Add New Jewelry Piece</h2>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" id="closeAddModalBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="space-y-4 pt-4" id="addJewelryForm">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1">Piece Name</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0" placeholder="e.g. Zarina Ruby Bangle" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1">SKU</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0" placeholder="BZR-BRC-099" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1">Category</label>
+<select class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0">
+<option>Necklaces</option>
+<option>Rings</option>
+<option>Earrings</option>
+<option>Bracelets</option>
+<option>Collections</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1">Price (PKR)</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0" placeholder="550000" required="" type="number"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface-variant mb-1">Initial Stock</label>
+<input class="w-full px-3 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface focus:border-primary focus:ring-0" placeholder="5" required="" type="number"/>
+</div>
+</div>
+<div class="flex items-center justify-end gap-3 pt-4 border-t border-outline-variant">
+<button class="px-4 py-2 rounded-lg border border-outline-variant font-label-lg text-label-lg text-on-surface hover:bg-surface-container transition-colors" id="cancelAddModalBtn" type="button">Cancel</button>
+<button class="px-5 py-2 rounded-lg bg-on-surface text-surface-container-lowest hover:bg-secondary font-label-lg text-label-lg transition-colors" type="submit">Save to Vault</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    const searchInput = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const rows = document.querySelectorAll('.product-row');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCount = document.getElementById('resultsCount');
+
+    function filterTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      const status = statusFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const name = row.dataset.name.toLowerCase();
+        const sku = row.dataset.sku.toLowerCase();
+        const rowCat = row.dataset.category;
+        const rowStatus = row.dataset.status;
+
+        const matchesQuery = !query || name.includes(query) || sku.includes(query);
+        const matchesCat = category === 'all' || rowCat === category;
+        const matchesStatus = status === 'all' || rowStatus === status;
+
+        if (matchesQuery && matchesCat && matchesStatus) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+      resultsCount.innerHTML = `Showing <span class="font-medium text-on-surface tabular-nums">${visibleCount}</span> of <span class="font-medium text-on-surface tabular-nums">142</span> vault pieces`;
+    }
+
+    searchInput.addEventListener('input', filterTable);
+    categoryFilter.addEventListener('change', filterTable);
+    statusFilter.addEventListener('change', filterTable);
+    resetFiltersBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      categoryFilter.value = 'all';
+      statusFilter.value = 'all';
+      filterTable();
+    });
+
+    const modal = document.getElementById('addJewelryModal');
+    const openBtn = document.getElementById('openAddModalBtn');
+    const closeBtn = document.getElementById('closeAddModalBtn');
+    const cancelBtn = document.getElementById('cancelAddModalBtn');
+    const form = document.getElementById('addJewelryForm');
+
+    openBtn.addEventListener('click', () => modal.classList.remove('hidden'));
+    closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    cancelBtn.addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modal.classList.add('hidden');
+      form.reset();
+    });
+  </script>
+</body></html>

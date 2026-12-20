@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BAZAAR Admin — Order Management</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed-variant": "#39466b",
+            "error": "#ba1a1a",
+            "secondary": "#3e665a",
+            "surface-variant": "#e5e2e1",
+            "on-secondary-fixed": "#002019",
+            "secondary-fixed-dim": "#a5cfc1",
+            "on-error": "#ffffff",
+            "on-primary": "#ffffff",
+            "primary": "#735b25",
+            "on-tertiary": "#ffffff",
+            "background": "#fcf9f8",
+            "on-primary-fixed-variant": "#5a430f",
+            "on-secondary-fixed-variant": "#264e43",
+            "outline-variant": "#d0c5b5",
+            "tertiary-container": "#9facd7",
+            "on-primary-fixed": "#261a00",
+            "tertiary-fixed": "#dae1ff",
+            "on-tertiary-fixed": "#0b1a3d",
+            "inverse-surface": "#313030",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#533d09",
+            "outline": "#7f7668",
+            "inverse-primary": "#e3c282",
+            "surface-dim": "#dcd9d9",
+            "primary-fixed-dim": "#e3c282",
+            "on-surface-variant": "#4d463a",
+            "on-background": "#1c1b1b",
+            "on-secondary": "#ffffff",
+            "surface": "#fcf9f8",
+            "secondary-container": "#c0ecdd",
+            "tertiary-fixed-dim": "#b8c5f2",
+            "primary-container": "#c8a96b",
+            "surface-bright": "#fcf9f8",
+            "surface-container-highest": "#e5e2e1",
+            "secondary-fixed": "#c0ecdd",
+            "on-surface": "#1c1b1b",
+            "on-secondary-container": "#446c60",
+            "inverse-on-surface": "#f3f0ef",
+            "surface-container-low": "#f6f3f2",
+            "surface-container": "#f0edec",
+            "on-tertiary-container": "#334064",
+            "surface-container-lowest": "#ffffff",
+            "surface-tint": "#735b25",
+            "error-container": "#ffdad6",
+            "tertiary": "#505d84",
+            "primary-fixed": "#ffdea0",
+            "surface-container-high": "#ebe7e7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "2rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "headline-md": ["Playfair Display"],
+            "label-lg": ["Inter"],
+            "display-lg-mobile": ["Playfair Display"],
+            "headline-lg-mobile": ["Playfair Display"],
+            "display-lg": ["Playfair Display"],
+            "headline-sm": ["Playfair Display"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Playfair Display"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "18px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+            "display-lg": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "title-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<div class="flex min-h-screen w-full">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-full w-60 bg-surface-container-low dark:bg-inverse-surface border-r border-outline-variant dark:border-outline z-30 flex flex-col justify-between p-6">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 mb-10">
+<div class="w-9 h-9 rounded-lg bg-primary-container/30 border border-outline-variant flex items-center justify-center overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Minimalist luxury jewelry brand monogram avatar for BAZAAR Admin Portal in warm champagne gold and ivory white tones, editorial aesthetic, clean studio lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8hlRm84ePgQivKgoQ_TfjZ1LbFpnsiEMLboKvcL7jGZr-VTkrMG5l0t18pnkF1oQYOww5LE8C4hjlAoJKXBL3Ax4zFG4fmlj-pQxywSyjgx_v0By4tjm83eYZiHOfMNWaniz5JvFLJVXMZURQQiwngiHiX7Co5ePKSNNLzL6fJTH6SL7Pa4VHczptnyjJqTLDm0O6Rdgbr8C1tKzoU_3aYWos-CUIPJESFRvwWQm1"/>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface dark:text-inverse-on-surface tracking-widest uppercase">BAZAAR</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Admin Portal</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Admin Navigation" class="space-y-1.5">
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Products</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 font-label-lg text-label-lg text-primary dark:text-inverse-primary border-l-2 border-primary dark:border-inverse-primary pl-3 font-medium bg-surface-container/60 rounded-r-lg transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">receipt_long</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Customers</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-6 border-t border-outline-variant/60 space-y-1.5">
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-surface-variant pl-3 hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Storefront</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-60 min-h-screen flex flex-col">
+<!-- Top Header -->
+<header class="px-8 pt-8 pb-6 border-b border-outline-variant/60 bg-surface">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-1">Fulfillment &amp; Logistics</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Order Management</h1>
+</div>
+<div class="flex items-center gap-3">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-primary-container bg-surface text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low hover:border-primary transition-colors duration-200 active:scale-98" id="exportOrdersBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Orders</span>
+</button>
+</div>
+</div>
+<!-- Quick Status Tabs -->
+<div aria-label="Order status filter" class="flex items-center gap-6 mt-8 overflow-x-auto" role="tablist">
+<button class="status-tab pb-3 border-b-2 border-primary text-primary font-label-lg text-label-lg whitespace-nowrap transition-colors duration-200" data-status="All" type="button">
+            All Orders <span class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">128</span>
+</button>
+<button class="status-tab pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-200" data-status="Pending" type="button">
+            Pending <span class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">14</span>
+</button>
+<button class="status-tab pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-200" data-status="Processing" type="button">
+            Processing <span class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">22</span>
+</button>
+<button class="status-tab pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-200" data-status="Shipped" type="button">
+            Shipped <span class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">31</span>
+</button>
+<button class="status-tab pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-200" data-status="Delivered" type="button">
+            Delivered <span class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">56</span>
+</button>
+<button class="status-tab pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label-lg text-label-lg whitespace-nowrap transition-colors duration-200" data-status="Cancelled" type="button">
+            Cancelled <span class="ml-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm tabular-nums">5</span>
+</button>
+</div>
+</header>
+<!-- Content Canvas -->
+<section class="p-8 flex-1 space-y-6">
+<!-- Search & Date Filter Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-lg border border-outline-variant/60">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border border-outline-variant rounded-lg font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-colors" id="orderSearchInput" placeholder="Search by Order ID, customer name, or city..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">calendar_today</span>
+<select class="pl-9 pr-8 py-2 bg-surface border border-outline-variant rounded-lg font-label-lg text-label-lg text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container" id="dateFilterSelect">
+<option value="all">All Dates</option>
+<option value="7d">Last 7 Days</option>
+<option value="30d">Last 30 Days</option>
+<option value="90d">Last Quarter</option>
+</select>
+</div>
+</div>
+</div>
+<!-- 12-Column Orders Table -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/60 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/60 bg-surface-container-low/60">
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Order ID</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Customer &amp; City</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Items</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Total (PKR)</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Payment</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Fulfillment</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Order Date</th>
+<th class="py-3.5 px-5 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40" id="ordersTableBody">
+<!-- Row 1 -->
+<tr class="order-row hover:bg-surface-container-low transition-colors duration-150" data-search="#bz-2025-8492 ayesha khan lahore" data-status="Delivered">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">#BZ-2025-8492</td>
+<td class="py-4 px-5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Ayesha Khan</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Lahore</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface tabular-nums">3 items</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface font-medium text-right tabular-nums whitespace-nowrap">PKR 245,000</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Paid
+                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm">
+                      Delivered
+                    </span>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">May 14, 2025</td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-on-primary-container transition-colors" onclick="openOrderDrawer('#BZ-2025-8492', 'Ayesha Khan', 'Lahore', 'PKR 245,000', 'Delivered', 'May 14, 2025')" type="button">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="order-row hover:bg-surface-container-low transition-colors duration-150" data-search="#bz-2025-8491 zainab malik karachi" data-status="Processing">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">#BZ-2025-8491</td>
+<td class="py-4 px-5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Zainab Malik</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Karachi</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface tabular-nums">1 item</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface font-medium text-right tabular-nums whitespace-nowrap">PKR 128,500</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Paid
+                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+                      Processing
+                    </span>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">May 14, 2025</td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-on-primary-container transition-colors" onclick="openOrderDrawer('#BZ-2025-8491', 'Zainab Malik', 'Karachi', 'PKR 128,500', 'Processing', 'May 14, 2025')" type="button">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="order-row hover:bg-surface-container-low transition-colors duration-150" data-search="#bz-2025-8490 omar farooq islamabad" data-status="Shipped">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">#BZ-2025-8490</td>
+<td class="py-4 px-5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Omar Farooq</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Islamabad</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface tabular-nums">2 items</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface font-medium text-right tabular-nums whitespace-nowrap">PKR 312,000</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Paid
+                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-primary-container text-on-primary-container font-label-sm text-label-sm">
+                      Shipped
+                    </span>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">May 13, 2025</td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-on-primary-container transition-colors" onclick="openOrderDrawer('#BZ-2025-8490', 'Omar Farooq', 'Islamabad', 'PKR 312,000', 'Shipped', 'May 13, 2025')" type="button">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="order-row hover:bg-surface-container-low transition-colors duration-150" data-search="#bz-2025-8489 sara ahmed rawalpindi" data-status="Pending">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">#BZ-2025-8489</td>
+<td class="py-4 px-5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Sara Ahmed</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Rawalpindi</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface tabular-nums">1 item</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface font-medium text-right tabular-nums whitespace-nowrap">PKR 89,000</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      COD
+                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm">
+                      Pending
+                    </span>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">May 13, 2025</td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-on-primary-container transition-colors" onclick="openOrderDrawer('#BZ-2025-8489', 'Sara Ahmed', 'Rawalpindi', 'PKR 89,000', 'Pending', 'May 13, 2025')" type="button">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="order-row hover:bg-surface-container-low transition-colors duration-150" data-search="#bz-2025-8488 bilal qureshi multan" data-status="Delivered">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">#BZ-2025-8488</td>
+<td class="py-4 px-5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Bilal Qureshi</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Multan</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface tabular-nums">4 items</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface font-medium text-right tabular-nums whitespace-nowrap">PKR 475,000</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Paid
+                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm">
+                      Delivered
+                    </span>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">May 12, 2025</td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-on-primary-container transition-colors" onclick="openOrderDrawer('#BZ-2025-8488', 'Bilal Qureshi', 'Multan', 'PKR 475,000', 'Delivered', 'May 12, 2025')" type="button">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="order-row hover:bg-surface-container-low transition-colors duration-150" data-search="#bz-2025-8487 hira siddiqui faisalabad" data-status="Cancelled">
+<td class="py-4 px-5 font-label-lg text-label-lg text-on-surface tabular-nums whitespace-nowrap">#BZ-2025-8487</td>
+<td class="py-4 px-5">
+<div class="font-body-md text-body-md text-on-surface font-medium">Hira Siddiqui</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Faisalabad</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface tabular-nums">1 item</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface font-medium text-right tabular-nums whitespace-nowrap">PKR 64,000</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 font-label-sm text-label-sm text-error">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                      Refunded
+                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm">
+                      Cancelled
+                    </span>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant tabular-nums whitespace-nowrap">May 11, 2025</td>
+<td class="py-4 px-5 text-right">
+<button class="inline-flex items-center gap-1 font-label-lg text-label-lg text-primary hover:text-on-primary-container transition-colors" onclick="openOrderDrawer('#BZ-2025-8487', 'Hira Siddiqui', 'Faisalabad', 'PKR 64,000', 'Cancelled', 'May 11, 2025')" type="button">
+<span>View Details</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="px-5 py-4 border-t border-outline-variant/60 bg-surface-container-low/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant">
+              Showing <span class="text-on-surface font-medium tabular-nums" id="visibleCount">6</span> of <span class="text-on-surface font-medium tabular-nums">128</span> orders
+            </p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container transition-colors" type="button">Previous</button>
+<button class="px-3 py-1.5 rounded-lg bg-on-surface text-surface font-label-sm text-label-sm tabular-nums" type="button">1</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors tabular-nums" type="button">2</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors tabular-nums" type="button">3</button>
+<button class="px-3 py-1.5 rounded-lg border border-outline-variant bg-surface text-on-surface font-label-sm text-label-sm hover:bg-surface-container transition-colors" type="button">Next</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Slide-over Order Details Drawer -->
+<div class="fixed inset-0 bg-on-surface/25 backdrop-blur-[1px] z-40 hidden transition-opacity" id="orderDrawerBackdrop" onclick="closeOrderDrawer()"></div>
+<aside class="fixed top-0 right-0 h-full w-full max-w-md bg-surface border-l border-outline-variant z-50 translate-x-full transition-transform duration-300 flex flex-col justify-between p-6 shadow-xl" id="orderDrawer">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/60">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Order Summary</p>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5 tabular-nums" id="drawerOrderId">#BZ-2025-8492</h2>
+</div>
+<button aria-label="Close details" class="p-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" onclick="closeOrderDrawer()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="py-6 space-y-5">
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Fulfillment Status</span>
+<span class="px-2.5 py-1 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm" id="drawerStatus">Delivered</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Customer</span>
+<span class="font-body-md text-body-md text-on-surface font-medium" id="drawerCustomer">Ayesha Khan</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Destination</span>
+<span class="font-body-md text-body-md text-on-surface" id="drawerCity">Lahore</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="font-label-lg text-label-lg text-on-surface-variant">Order Date</span>
+<span class="font-body-md text-body-md text-on-surface tabular-nums" id="drawerDate">May 14, 2025</span>
+</div>
+<div class="pt-4 border-t border-outline-variant/60 flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Total Amount</span>
+<span class="font-title-lg text-title-lg text-on-surface font-medium tabular-nums" id="drawerTotal">PKR 245,000</span>
+</div>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/60 flex items-center gap-3">
+<button class="flex-1 py-2.5 px-4 rounded-lg border border-primary-container text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors" onclick="closeOrderDrawer()" type="button">
+        Close
+      </button>
+<button class="flex-1 py-2.5 px-4 rounded-lg bg-on-surface text-surface font-label-lg text-label-lg hover:bg-secondary transition-colors" type="button">
+        Print Invoice
+      </button>
+</div>
+</aside>
+<script>
+    const statusTabs = document.querySelectorAll('.status-tab');
+    const searchInput = document.getElementById('orderSearchInput');
+    const rows = document.querySelectorAll('.order-row');
+    const visibleCountEl = document.getElementById('visibleCount');
+    let activeStatus = 'All';
+
+    function filterOrders() {
+      const query = searchInput.value.trim().toLowerCase();
+      let count = 0;
+      rows.forEach(row => {
+        const rowStatus = row.getAttribute('data-status');
+        const rowSearch = row.getAttribute('data-search');
+        const matchesStatus = activeStatus === 'All' || rowStatus === activeStatus;
+        const matchesQuery = !query || rowSearch.includes(query);
+        if (matchesStatus && matchesQuery) {
+          row.classList.remove('hidden');
+          count++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+      visibleCountEl.textContent = count;
+    }
+
+    statusTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        statusTabs.forEach(t => {
+          t.classList.remove('border-primary', 'text-primary');
+          t.classList.add('border-transparent', 'text-on-surface-variant');
+        });
+        tab.classList.remove('border-transparent', 'text-on-surface-variant');
+        tab.classList.add('border-primary', 'text-primary');
+        activeStatus = tab.getAttribute('data-status');
+        filterOrders();
+      });
+    });
+
+    searchInput.addEventListener('input', filterOrders);
+
+    function openOrderDrawer(id, customer, city, total, status, date) {
+      document.getElementById('drawerOrderId').textContent = id;
+      document.getElementById('drawerCustomer').textContent = customer;
+      document.getElementById('drawerCity').textContent = city;
+      document.getElementById('drawerTotal').textContent = total;
+      document.getElementById('drawerDate').textContent = date;
+
+      const statusEl = document.getElementById('drawerStatus');
+      statusEl.textContent = status;
+      statusEl.className = 'px-2.5 py-1 rounded-lg font-label-sm text-label-sm';
+      if (status === 'Delivered') {
+        statusEl.classList.add('bg-secondary', 'text-on-secondary');
+      } else if (status === 'Processing' || status === 'Shipped') {
+        statusEl.classList.add('bg-primary-container', 'text-on-primary-container');
+      } else if (status === 'Cancelled') {
+        statusEl.classList.add('bg-error-container', 'text-on-error-container');
+      } else {
+        statusEl.classList.add('bg-surface-container', 'text-on-surface');
+      }
+
+      document.getElementById('orderDrawerBackdrop').classList.remove('hidden');
+      document.getElementById('orderDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeOrderDrawer() {
+      document.getElementById('orderDrawerBackdrop').classList.add('hidden');
+      document.getElementById('orderDrawer').classList.add('translate-x-full');
+    }
+  </script>
+</body></html>
